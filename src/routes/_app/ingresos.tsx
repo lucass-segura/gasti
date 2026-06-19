@@ -1,0 +1,174 @@
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { ArrowLeft, Plus, Trash2, Wallet } from 'lucide-react'
+import { useState } from 'react'
+import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
+import { CountUp } from '#/components/ui-ext/count-up'
+import { GlassCard } from '#/components/ui-ext/glass-card'
+import { Button } from '#/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '#/components/ui/dialog'
+import { Input } from '#/components/ui/input'
+import { Label } from '#/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '#/components/ui/select'
+import {
+  useCreateIncome,
+  useDeleteIncome,
+  useDisplayCurrency,
+  useIncomes,
+  useRateValue,
+} from '#/hooks/use-gasti'
+import { currentMonthISO } from '#/lib/billing'
+import { formatMoney } from '#/lib/money'
+import { computeMonthlyIncome } from '#/lib/summary'
+import type { Currency, IncomeType } from '#/lib/data/types'
+
+export const Route = createFileRoute('/_app/ingresos')({ component: Ingresos })
+
+const TYPE_LABEL: Record<IncomeType, string> = {
+  base: 'Sueldo base',
+  extra_recurring: 'Extra recurrente',
+  extra_one_time: 'Extra de este mes',
+}
+
+function Ingresos() {
+  const incomes = useIncomes().data ?? []
+  const displayCurrency = useDisplayCurrency()
+  const rate = useRateValue()
+  const monthly = computeMonthlyIncome(incomes, displayCurrency, rate)
+  const del = useDeleteIncome()
+
+  return (
+    <div className="space-y-5">
+      <header className="flex items-center gap-3">
+        <Link to="/home" className="text-muted-foreground">
+          <ArrowLeft size={20} />
+        </Link>
+        <h1 className="text-2xl font-bold tracking-tight">Ingresos</h1>
+      </header>
+
+      <GlassCard glow className="p-5">
+        <Wallet className="mb-2 text-brand-cyan" size={20} />
+        <p className="text-sm text-muted-foreground">Ingreso estimado del mes</p>
+        <p className="mt-1 text-4xl font-bold tracking-tight">
+          <CountUp value={monthly} format={(n) => formatMoney(n, displayCurrency)} />
+        </p>
+      </GlassCard>
+
+      <div className="flex items-center justify-between px-1">
+        <h2 className="font-semibold">Tus ingresos</h2>
+        <AddIncomeDialog />
+      </div>
+
+      {incomes.length === 0 ? (
+        <GlassCard className="p-6 text-center text-sm text-muted-foreground">
+          Cargá tu sueldo y cualquier extra para ver el % que gastás.
+        </GlassCard>
+      ) : (
+        <GlassCard className="divide-y divide-border p-0">
+          {incomes.map((i) => (
+            <div key={i.id} className="flex items-center gap-3 p-3.5">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium leading-tight">{i.label}</p>
+                <p className="text-xs text-muted-foreground">{TYPE_LABEL[i.type]}</p>
+              </div>
+              <span className="tabular font-semibold">{formatMoney(i.amount, i.currency)}</span>
+              <ConfirmDialog
+                title="¿Eliminar ingreso?"
+                description={`Se elimina "${i.label}".`}
+                onConfirm={() => del.mutateAsync(i.id)}
+                trigger={
+                  <button type="button" className="text-muted-foreground transition hover:text-alert" aria-label="Eliminar">
+                    <Trash2 size={15} />
+                  </button>
+                }
+              />
+            </div>
+          ))}
+        </GlassCard>
+      )}
+    </div>
+  )
+}
+
+function AddIncomeDialog() {
+  const create = useCreateIncome()
+  const [open, setOpen] = useState(false)
+  const [label, setLabel] = useState('')
+  const [amount, setAmount] = useState('')
+  const [currency, setCurrency] = useState<Currency>('ARS')
+  const [type, setType] = useState<IncomeType>('base')
+
+  const submit = () => {
+    const n = Number(amount)
+    if (!label.trim() || !Number.isFinite(n) || n <= 0) return
+    create.mutate(
+      { type, label: label.trim(), amount: n, currency, effectiveMonth: currentMonthISO(), endMonth: null },
+      { onSuccess: () => { setOpen(false); setLabel(''); setAmount('') } },
+    )
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm" variant="secondary">
+          <Plus size={15} className="mr-1" /> Ingreso
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Nuevo ingreso</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <Label>Nombre</Label>
+            <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Ej. Sueldo, Freelance…" />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-1.5">
+              <Label>Monto</Label>
+              <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Moneda</Label>
+              <Select value={currency} onValueChange={(v) => setCurrency(v as Currency)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ARS">ARS</SelectItem>
+                  <SelectItem value="USD">USD</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label>Tipo</Label>
+            <Select value={type} onValueChange={(v) => setType(v as IncomeType)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="base">Sueldo base (mensual)</SelectItem>
+                <SelectItem value="extra_recurring">Extra recurrente</SelectItem>
+                <SelectItem value="extra_one_time">Extra de este mes</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <DialogFooter>
+          <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+            Agregar ingreso
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}

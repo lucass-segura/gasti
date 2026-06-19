@@ -1,0 +1,302 @@
+/* ════════════════════════════════════════════════════════════════════
+   Gasti — Design System
+   Glassmorphism estilo iOS · Degradé violeta→cian · Dark principal
+   ════════════════════════════════════════════════════════════════════ */
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import 'tw-animate-css';
+
+/* Inter self-hosted se importa desde TS (src/router o __root) para que Vite
+   resuelva el paquete de forma confiable y quede offline-safe. */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Paleta cruda de marca (no cambia entre temas) ───────────────────── */
+:root {
+  --brand-violet: #7c5cfc;
+  --brand-indigo: #5b6cff;
+  --brand-cyan: #3bc9ff;
+  --grad-brand: linear-gradient(135deg, #7c5cfc 0%, #3bc9ff 100%);
+
+  --positive: #22c55e;
+  --alert: #ff5c7a;
+  --warning: #fbbf24;
+
+  --radius: 1.25rem; /* 20px — cards */
+}
+
+/* ── MODO CLARO ──────────────────────────────────────────────────────── */
+:root {
+  --bg-base: #f6f7fb;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-blur: 20px;
+  --glow: rgba(124, 92, 252, 0.14);
+
+  --text-primary: #15151d;
+  --text-secondary: #6a6a78;
+
+  /* tokens shadcn → mapeados a la marca */
+  --background: #f6f7fb;
+  --foreground: #15151d;
+  --card: rgba(255, 255, 255, 0.7);
+  --card-foreground: #15151d;
+  --popover: #ffffff;
+  --popover-foreground: #15151d;
+  --primary: #7c5cfc;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(124, 92, 252, 0.08);
+  --secondary-foreground: #15151d;
+  --muted: rgba(0, 0, 0, 0.04);
+  --muted-foreground: #6a6a78;
+  --accent: rgba(91, 108, 255, 0.1);
+  --accent-foreground: #15151d;
+  --destructive: #ff5c7a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.1);
+  --ring: #7c5cfc;
+  --radius-base: 1.25rem;
+}
+
+/* ── MODO OSCURO (principal) ─────────────────────────────────────────── */
+.dark {
+  --bg-base: #0a0a0f;
+  --glass-bg: rgba(22, 22, 30, 0.72);
+  --glass-bg-strong: rgba(28, 28, 38, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 20px;
+  --glow: rgba(124, 92, 252, 0.22);
+
+  --text-primary: #f4f4f7;
+  --text-secondary: #9a9aa8;
+
+  --background: #0a0a0f;
+  --foreground: #f4f4f7;
+  --card: rgba(22, 22, 30, 0.72);
+  --card-foreground: #f4f4f7;
+  --popover: #16161e;
+  --popover-foreground: #f4f4f7;
+  --primary: #7c5cfc;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(124, 92, 252, 0.16);
+  --secondary-foreground: #f4f4f7;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #9a9aa8;
+  --accent: rgba(91, 108, 255, 0.18);
+  --accent-foreground: #f4f4f7;
+  --destructive: #ff5c7a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #7c5cfc;
+}
+
+/* ── Mapeo a utilidades de Tailwind v4 ───────────────────────────────── */
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* marca */
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-positive: var(--positive);
+  --color-alert: var(--alert);
+  --color-warning: var(--warning);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ── Base ────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+  html:not(.dark) {
+    color-scheme: light;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    /* glows de fondo sutiles violeta/cian */
+    background-image:
+      radial-gradient(900px 600px at 12% -8%, var(--glow), transparent 60%),
+      radial-gradient(800px 560px at 108% 4%, rgba(59, 201, 255, 0.12), transparent 62%);
+    background-attachment: fixed;
+  }
+  /* números tabulares para montos */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+}
+
+/* ── Utilidades de marca ─────────────────────────────────────────────── */
+@layer components {
+  /* Card glass estilo iOS */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+      0 16px 40px -12px rgba(0, 0, 0, 0.45);
+  }
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(150%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(150%);
+  }
+  /* glow violeta detrás de cards destacadas */
+  .glow-brand {
+    position: relative;
+  }
+  .glow-brand::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--grad-brand);
+    opacity: 0.5;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .brand-gradient {
+    background-image: var(--grad-brand);
+  }
+  .text-gradient {
+    background-image: var(--grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* anillo de tab activo del bottom nav */
+  .nav-active-ring {
+    background-image: var(--grad-brand);
+    box-shadow: 0 6px 20px -4px rgba(124, 92, 252, 0.55);
+  }
+}
+
+/* ── Animaciones ─────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+/* Mascota Gasti: flota suave y parpadea */
+@keyframes gasti-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5%); }
+}
+@keyframes gasti-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+.gasti-bob {
+  animation: gasti-bob 3.4s ease-in-out infinite;
+}
+.gasti-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gasti-blink 5s ease-in-out infinite;
+}
+
+/* safe-area para el bottom nav en iOS standalone */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* View Transitions: efecto ripple del theme toggle (rudrodip/theme-toggle-effect) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Respetar reduced-motion globalmente */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}

@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gasti">
+  <defs>
+    <linearGradient id="mBody" x1="120" y1="90" x2="400" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B6CFF"/>
+      <stop offset="1" stop-color="#3BC9FF"/>
+    </linearGradient>
+    <radialGradient id="mGloss" cx="0.35" cy="0.28" r="0.5">
+      <stop stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- full-bleed para safe-zone maskable -->
+  <rect width="512" height="512" fill="#121019"/>
+  <g transform="translate(256 262) scale(0.62) translate(-256 -246)">
+    <rect x="96" y="86" width="320" height="320" rx="150" fill="url(#mBody)"/>
+    <ellipse cx="210" cy="180" rx="120" ry="84" fill="url(#mGloss)"/>
+    <circle cx="178" cy="288" r="26" fill="#FF8FB0" opacity="0.55"/>
+    <circle cx="334" cy="288" r="26" fill="#FF8FB0" opacity="0.55"/>
+    <rect x="190" y="222" width="34" height="54" rx="17" fill="#11121A"/>
+    <rect x="288" y="222" width="34" height="54" rx="17" fill="#11121A"/>
+    <circle cx="214" cy="236" r="7" fill="#FFFFFF"/>
+    <circle cx="312" cy="236" r="7" fill="#FFFFFF"/>
+    <path d="M214 312 Q256 348 298 312" stroke="#11121A" stroke-width="14" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

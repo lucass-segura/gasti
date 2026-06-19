@@ -1,0 +1,19 @@
+{
+  "name": "Gasti — Finanzas personales",
+  "short_name": "Gasti",
+  "description": "Controlá suscripciones, gastos, ingresos y ahorros, con proyección a futuro. Sin estrés.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "theme_color": "#0A0A0F",
+  "background_color": "#0A0A0F",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
