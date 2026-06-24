@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { CountUp } from '#/components/ui-ext/count-up'
+import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
 import {
@@ -30,6 +31,7 @@ import {
   useIncomes,
   useRateValue,
 } from '#/hooks/use-gasti'
+import { useValidation } from '#/hooks/use-validation'
 import { currentMonthISO } from '#/lib/billing'
 import { formatMoney } from '#/lib/money'
 import { computeMonthlyIncome } from '#/lib/summary'
@@ -108,18 +110,24 @@ function Ingresos() {
 
 function AddIncomeDialog() {
   const create = useCreateIncome()
+  const v = useValidation<'label' | 'amount'>()
   const [open, setOpen] = useState(false)
   const [label, setLabel] = useState('')
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [type, setType] = useState<IncomeType>('base')
 
+  const errors = {
+    label: label.trim() ? null : 'Poné un nombre',
+    amount: Number(amount) > 0 ? null : 'Ingresá un monto válido',
+  }
+
   const submit = () => {
     const n = Number(amount)
-    if (!label.trim() || !Number.isFinite(n) || n <= 0) return
+    if (errors.label || errors.amount) return v.revealAll()
     create.mutate(
       { type, label: label.trim(), amount: n, currency, effectiveMonth: currentMonthISO(), endMonth: null },
-      { onSuccess: () => { setOpen(false); setLabel(''); setAmount('') } },
+      { onSuccess: () => { setOpen(false); setLabel(''); setAmount(''); v.reset() } },
     )
   }
 
@@ -137,12 +145,27 @@ function AddIncomeDialog() {
         <div className="space-y-3">
           <div className="space-y-1.5">
             <Label>Nombre</Label>
-            <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Ej. Sueldo, Freelance…" />
+            <Input
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              onBlur={() => v.touch('label')}
+              aria-invalid={!!v.shows('label', errors.label)}
+              placeholder="Ej. Sueldo, Freelance…"
+            />
+            <FieldError>{v.shows('label', errors.label)}</FieldError>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto</Label>
-              <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+              <Input
+                inputMode="decimal"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                onBlur={() => v.touch('amount')}
+                aria-invalid={!!v.shows('amount', errors.amount)}
+                placeholder="0"
+              />
+              <FieldError>{v.shows('amount', errors.amount)}</FieldError>
             </div>
             <div className="space-y-1.5">
               <Label>Moneda</Label>

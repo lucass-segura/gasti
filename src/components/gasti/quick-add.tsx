@@ -14,6 +14,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { FieldError } from '#/components/ui-ext/field-error'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -36,6 +37,7 @@ import {
   useCreateIncome,
   useCreateInstallment,
 } from '#/hooks/use-gasti'
+import { useValidation } from '#/hooks/use-validation'
 import { currentMonthISO, todayISO } from '#/lib/billing'
 import { CATEGORIES } from '#/lib/data/catalog'
 import { formatMoney } from '#/lib/money'
@@ -212,6 +214,7 @@ function CurrencySelect({
 // ── Gasto ──
 function GastoForm({ onDone }: { onDone: () => void }) {
   const create = useCreateExpense()
+  const v = useValidation<'name' | 'amount'>()
   const [name, setName] = useState('')
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState<Currency>('ARS')
@@ -219,9 +222,14 @@ function GastoForm({ onDone }: { onDone: () => void }) {
   const [kind, setKind] = useState<ExpenseKind>('one_time')
   const [date, setDate] = useState(todayISO())
 
+  const errors = {
+    name: name.trim() ? null : 'Poné un nombre',
+    amount: Number(amount) > 0 ? null : 'Ingresá un monto válido',
+  }
+
   const submit = () => {
     const n = Number(amount)
-    if (!name.trim() || !Number.isFinite(n) || n <= 0) return
+    if (errors.name || errors.amount) return v.revealAll()
     create.mutate(
       {
         name: name.trim(),
@@ -239,12 +247,25 @@ function GastoForm({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="space-y-3">
-      <Field label="Nombre">
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Super, nafta…" />
+      <Field label="Nombre" error={v.shows('name', errors.name)}>
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onBlur={() => v.touch('name')}
+          aria-invalid={!!v.shows('name', errors.name)}
+          placeholder="Ej. Super, nafta…"
+        />
       </Field>
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Monto">
-          <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+        <Field label="Monto" error={v.shows('amount', errors.amount)}>
+          <Input
+            inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            onBlur={() => v.touch('amount')}
+            aria-invalid={!!v.shows('amount', errors.amount)}
+            placeholder="0"
+          />
         </Field>
         <CurrencySelect value={currency} onChange={setCurrency} />
       </div>
@@ -273,6 +294,7 @@ function GastoForm({ onDone }: { onDone: () => void }) {
 // ── Cuotas ──
 function CuotaForm({ onDone }: { onDone: () => void }) {
   const create = useCreateInstallment()
+  const v = useValidation<'name' | 'amount' | 'total'>()
   const [name, setName] = useState('')
   const [amount, setAmount] = useState('')
   const [total, setTotal] = useState('12')
@@ -283,8 +305,14 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
   const per = Number(amount) || 0
   const n = Number(total) || 0
 
+  const errors = {
+    name: name.trim() ? null : 'Poné un nombre',
+    amount: per > 0 ? null : 'Ingresá un monto válido',
+    total: n >= 1 ? null : 'Mínimo 1 cuota',
+  }
+
   const submit = () => {
-    if (!name.trim() || per <= 0 || n < 1) return
+    if (errors.name || errors.amount || errors.total) return v.revealAll()
     create.mutate(
       {
         name: name.trim(),
@@ -302,15 +330,35 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="space-y-3">
-      <Field label="¿Qué compraste?">
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Moto" />
+      <Field label="¿Qué compraste?" error={v.shows('name', errors.name)}>
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onBlur={() => v.touch('name')}
+          aria-invalid={!!v.shows('name', errors.name)}
+          placeholder="Ej. Moto"
+        />
       </Field>
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Valor de la cuota">
-          <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+        <Field label="Valor de la cuota" error={v.shows('amount', errors.amount)}>
+          <Input
+            inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            onBlur={() => v.touch('amount')}
+            aria-invalid={!!v.shows('amount', errors.amount)}
+            placeholder="0"
+          />
         </Field>
-        <Field label="Cantidad de cuotas">
-          <Input type="number" min={1} value={total} onChange={(e) => setTotal(e.target.value)} />
+        <Field label="Cantidad de cuotas" error={v.shows('total', errors.total)}>
+          <Input
+            type="number"
+            min={1}
+            value={total}
+            onChange={(e) => setTotal(e.target.value)}
+            onBlur={() => v.touch('total')}
+            aria-invalid={!!v.shows('total', errors.total)}
+          />
         </Field>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -336,14 +384,20 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
 // ── Ingreso ──
 function IngresoForm({ onDone }: { onDone: () => void }) {
   const create = useCreateIncome()
+  const v = useValidation<'label' | 'amount'>()
   const [label, setLabel] = useState('')
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [type, setType] = useState<IncomeType>('extra_one_time')
 
+  const errors = {
+    label: label.trim() ? null : 'Poné un nombre',
+    amount: Number(amount) > 0 ? null : 'Ingresá un monto válido',
+  }
+
   const submit = () => {
+    if (errors.label || errors.amount) return v.revealAll()
     const n = Number(amount)
-    if (!label.trim() || !Number.isFinite(n) || n <= 0) return
     create.mutate(
       {
         type,
@@ -359,12 +413,25 @@ function IngresoForm({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="space-y-3">
-      <Field label="Nombre">
-        <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Ej. Sueldo, Freelance…" />
+      <Field label="Nombre" error={v.shows('label', errors.label)}>
+        <Input
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          onBlur={() => v.touch('label')}
+          aria-invalid={!!v.shows('label', errors.label)}
+          placeholder="Ej. Sueldo, Freelance…"
+        />
       </Field>
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Monto">
-          <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+        <Field label="Monto" error={v.shows('amount', errors.amount)}>
+          <Input
+            inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            onBlur={() => v.touch('amount')}
+            aria-invalid={!!v.shows('amount', errors.amount)}
+            placeholder="0"
+          />
         </Field>
         <CurrencySelect value={currency} onChange={setCurrency} />
       </div>
@@ -391,14 +458,22 @@ function IngresoForm({ onDone }: { onDone: () => void }) {
 // ── Ahorro ──
 function AhorroForm({ onDone }: { onDone: () => void }) {
   const create = useCreateAdjustment()
+  const v = useValidation<'amount'>()
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [type, setType] = useState<AdjustmentType>('one_time')
   const [note, setNote] = useState('')
 
+  const errors = {
+    amount:
+      amount.trim() && Number.isFinite(Number(amount)) && Number(amount) !== 0
+        ? null
+        : 'Ingresá un monto distinto de 0',
+  }
+
   const submit = () => {
     const n = Number(amount)
-    if (!Number.isFinite(n) || n === 0) return
+    if (errors.amount) return v.revealAll()
     create.mutate(
       {
         amount: n,
@@ -415,8 +490,15 @@ function AhorroForm({ onDone }: { onDone: () => void }) {
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Monto">
-          <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+        <Field label="Monto" error={v.shows('amount', errors.amount)}>
+          <Input
+            inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            onBlur={() => v.touch('amount')}
+            aria-invalid={!!v.shows('amount', errors.amount)}
+            placeholder="0"
+          />
         </Field>
         <CurrencySelect value={currency} onChange={setCurrency} />
       </div>
@@ -444,11 +526,20 @@ function AhorroForm({ onDone }: { onDone: () => void }) {
   )
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string
+  error?: string | null
+  children: React.ReactNode
+}) {
   return (
     <div className="space-y-1.5">
       <Label>{label}</Label>
       {children}
+      <FieldError>{error}</FieldError>
     </div>
   )
 }

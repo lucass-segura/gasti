@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BrandLogo } from '#/components/brand/brand-logo'
+import { FieldError } from '#/components/ui-ext/field-error'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -10,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '#/components/ui/select'
+import { useValidation } from '#/hooks/use-validation'
 import { computeInitialNextCharge } from '#/lib/billing'
 import { CATEGORIES } from '#/lib/data/catalog'
 import type {
@@ -44,6 +46,7 @@ export function SubscriptionForm({
   submitting?: boolean
 }) {
   const locked = !!catalogItem
+  const v = useValidation<'name' | 'amount'>()
   const [name, setName] = useState(initial?.name ?? catalogItem?.name ?? '')
   const [categorySlug, setCategorySlug] = useState(
     initial?.categorySlug ?? catalogItem?.categorySlug ?? 'servicios',
@@ -71,10 +74,21 @@ export function SubscriptionForm({
     reader.readAsDataURL(file)
   }
 
+  const errors = {
+    name: name.trim() ? null : 'Poné un nombre',
+    amount:
+      amount.trim() && Number.isFinite(Number(amount)) && Number(amount) >= 0
+        ? null
+        : 'Ingresá un monto válido',
+  }
+
   function submit(e: React.FormEvent) {
     e.preventDefault()
+    if (errors.name || errors.amount) {
+      v.revealAll()
+      return
+    }
     const numeric = Number(amount)
-    if (!name.trim() || !Number.isFinite(numeric) || numeric < 0) return
     onSubmit({
       catalogId: catalogItem?.id ?? null,
       name: name.trim(),
@@ -108,9 +122,12 @@ export function SubscriptionForm({
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            onBlur={() => v.touch('name')}
+            aria-invalid={!!v.shows('name', errors.name)}
             disabled={locked}
             placeholder="Ej. Netflix"
           />
+          <FieldError>{v.shows('name', errors.name)}</FieldError>
         </div>
       </div>
 
@@ -129,8 +146,11 @@ export function SubscriptionForm({
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            onBlur={() => v.touch('amount')}
+            aria-invalid={!!v.shows('amount', errors.amount)}
             placeholder="0"
           />
+          <FieldError>{v.shows('amount', errors.amount)}</FieldError>
         </div>
         <div className="space-y-1.5">
           <Label>Moneda</Label>

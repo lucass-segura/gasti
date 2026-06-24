@@ -11,6 +11,7 @@ import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { GoalsSection } from '#/components/gasti/goals-section'
 import { CountUp } from '#/components/ui-ext/count-up'
+import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
 import {
@@ -39,6 +40,7 @@ import {
   useSavingsMovements,
   useUpsertSavingsConfig,
 } from '#/hooks/use-gasti'
+import { useValidation } from '#/hooks/use-validation'
 import { formatDateShort, todayISO } from '#/lib/billing'
 import { formatMoney } from '#/lib/money'
 import { computeSavingsTotal } from '#/lib/summary'
@@ -169,18 +171,23 @@ function MovementDialog({
   trigger: React.ReactNode
 }) {
   const create = useCreateSavingsMovement()
+  const v = useValidation<'amount'>()
   const [open, setOpen] = useState(false)
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [note, setNote] = useState('')
   const [date, setDate] = useState(todayISO())
 
+  const errors = {
+    amount: Number(amount) > 0 ? null : 'Ingresá un monto válido',
+  }
+
   const submit = () => {
     const n = Number(amount)
-    if (!Number.isFinite(n) || n <= 0) return
+    if (errors.amount) return v.revealAll()
     create.mutate(
       { currency, amount: n, kind, note: note.trim() || null, date },
-      { onSuccess: () => { setOpen(false); setAmount(''); setNote('') } },
+      { onSuccess: () => { setOpen(false); setAmount(''); setNote(''); v.reset() } },
     )
   }
 
@@ -195,7 +202,15 @@ function MovementDialog({
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto</Label>
-              <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
+              <Input
+                inputMode="decimal"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                onBlur={() => v.touch('amount')}
+                aria-invalid={!!v.shows('amount', errors.amount)}
+                placeholder="0"
+              />
+              <FieldError>{v.shows('amount', errors.amount)}</FieldError>
             </div>
             <div className="space-y-1.5">
               <Label>Moneda</Label>

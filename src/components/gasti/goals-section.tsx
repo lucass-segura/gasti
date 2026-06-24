@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { GastiCharacter } from '#/components/brand/gasti-character'
 import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { AnimatedProgress } from '#/components/ui-ext/animated-progress'
+import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
 import {
@@ -29,6 +30,7 @@ import {
   useGoals,
   useSavingsConfig,
 } from '#/hooks/use-gasti'
+import { useValidation } from '#/hooks/use-validation'
 import { todayISO } from '#/lib/billing'
 import { formatMoney } from '#/lib/money'
 import type { Currency, SavingsGoal } from '#/lib/data/types'
@@ -130,18 +132,25 @@ function GoalRow({
 
 function AddGoalDialog() {
   const create = useCreateGoal()
+  const v = useValidation<'name' | 'amount' | 'date'>()
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [amount, setAmount] = useState('')
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [date, setDate] = useState('')
 
+  const errors = {
+    name: name.trim() ? null : 'Poné un nombre',
+    amount: Number(amount) > 0 ? null : 'Ingresá un monto válido',
+    date: date ? null : 'Elegí una fecha límite',
+  }
+
   const submit = () => {
     const n = Number(amount)
-    if (!name.trim() || !Number.isFinite(n) || n <= 0 || !date) return
+    if (errors.name || errors.amount || errors.date) return v.revealAll()
     create.mutate(
       { name: name.trim(), targetAmount: n, currency, targetDate: date },
-      { onSuccess: () => { setOpen(false); setName(''); setAmount(''); setDate('') } },
+      { onSuccess: () => { setOpen(false); setName(''); setAmount(''); setDate(''); v.reset() } },
     )
   }
 
@@ -159,12 +168,27 @@ function AddGoalDialog() {
         <div className="space-y-3">
           <div className="space-y-1.5">
             <Label>¿Para qué?</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Vacaciones, fondo de emergencia…" />
+            <Input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onBlur={() => v.touch('name')}
+              aria-invalid={!!v.shows('name', errors.name)}
+              placeholder="Ej. Vacaciones, fondo de emergencia…"
+            />
+            <FieldError>{v.shows('name', errors.name)}</FieldError>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto objetivo</Label>
-              <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="2000000" />
+              <Input
+                inputMode="decimal"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                onBlur={() => v.touch('amount')}
+                aria-invalid={!!v.shows('amount', errors.amount)}
+                placeholder="2000000"
+              />
+              <FieldError>{v.shows('amount', errors.amount)}</FieldError>
             </div>
             <div className="space-y-1.5">
               <Label>Moneda</Label>
@@ -179,7 +203,15 @@ function AddGoalDialog() {
           </div>
           <div className="space-y-1.5">
             <Label>Fecha límite</Label>
-            <Input type="date" min={todayISO()} value={date} onChange={(e) => setDate(e.target.value)} />
+            <Input
+              type="date"
+              min={todayISO()}
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              onBlur={() => v.touch('date')}
+              aria-invalid={!!v.shows('date', errors.date)}
+            />
+            <FieldError>{v.shows('date', errors.date)}</FieldError>
           </div>
         </div>
         <DialogFooter>
