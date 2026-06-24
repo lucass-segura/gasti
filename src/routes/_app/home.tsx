@@ -143,14 +143,14 @@ function Home() {
           {/* Ingreso + Ahorro */}
           <div className="grid grid-cols-2 gap-3">
             <Link to="/ingresos">
-              <GlassCard className="h-full p-4">
+              <GlassCard tint="income" className="h-full p-4">
                 <Wallet className="mb-2 text-brand-cyan" size={18} />
                 <p className="text-xs text-muted-foreground">Ingreso del mes</p>
-                <p className="mt-0.5 text-lg font-bold tabular">{ready ? fmt(summary.income) : '—'}</p>
+                <p className="mt-0.5 text-2xl font-bold tabular">{ready ? fmt(summary.income) : '—'}</p>
               </GlassCard>
             </Link>
             <Link to="/ahorros">
-              <GlassCard className="relative h-full overflow-hidden p-4">
+              <GlassCard tint="savings" className="relative h-full overflow-hidden p-4">
                 <GastiCharacter
                   mood="ahorros"
                   size={64}
@@ -159,7 +159,7 @@ function Home() {
                 />
                 <PiggyBank className="mb-2 text-positive" size={18} />
                 <p className="text-xs text-muted-foreground">Ahorro total</p>
-                <p className="mt-0.5 text-lg font-bold tabular text-positive">
+                <p className="mt-0.5 text-2xl font-bold tabular text-positive">
                   {ready ? fmt(summary.savings) : '—'}
                 </p>
               </GlassCard>

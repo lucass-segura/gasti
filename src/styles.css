@@ -203,6 +203,22 @@
     pointer-events: none;
   }
 
+  /* Tintes semánticos sutiles para cards de resumen. Se aplican como
+     background-image translúcido: se apilan sobre el background-color del
+     .glass (sin reemplazarlo) y por debajo del contenido. */
+  .tint-income {
+    background-image: linear-gradient(0deg, rgba(59, 201, 255, 0.1), rgba(59, 201, 255, 0.1));
+  }
+  .tint-savings {
+    background-image: linear-gradient(0deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.1));
+  }
+  .tint-expense {
+    background-image: linear-gradient(0deg, rgba(255, 92, 122, 0.1), rgba(255, 92, 122, 0.1));
+  }
+  .tint-balance {
+    background-image: linear-gradient(0deg, rgba(124, 92, 252, 0.1), rgba(124, 92, 252, 0.1));
+  }
+
   .brand-gradient {
     background-image: var(--grad-brand);
   }
