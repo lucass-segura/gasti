@@ -111,8 +111,21 @@ function Ahorros() {
       <section>
         <h2 className="mb-2 px-1 font-semibold">Movimientos</h2>
         {movements.length === 0 ? (
-          <GlassCard className="p-6 text-center text-sm text-muted-foreground">
-            Todavía no registraste depósitos ni retiros.
+          <GlassCard className="flex flex-col items-center gap-3 p-6 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-positive/15 text-positive">
+              <ArrowDownToLine size={22} />
+            </span>
+            <p className="text-sm text-muted-foreground">
+              Todavía no registraste depósitos ni retiros.
+            </p>
+            <MovementDialog
+              kind="deposit"
+              trigger={
+                <Button className="brand-gradient text-white">
+                  <ArrowDownToLine size={16} className="mr-1.5" /> Registrar depósito
+                </Button>
+              }
+            />
           </GlassCard>
         ) : (
           <GlassCard className="divide-y divide-border p-0">

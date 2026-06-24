@@ -140,7 +140,7 @@ function Analytics() {
 
       {/* Gasto en el tiempo */}
       <GlassCard className="p-5">
-        <p className="text-sm text-muted-foreground">Gasto en el tiempo</p>
+        <h2 className="font-semibold">Gasto en el tiempo</h2>
         <p className="mb-1 text-xs text-muted-foreground/80">
           Suscripciones + gastos + cuotas. Baja cuando saldás una compra.
         </p>
@@ -151,7 +151,7 @@ function Analytics() {
 
       {/* Ahorro en el tiempo */}
       <GlassCard className="p-5">
-        <p className="text-sm text-muted-foreground">Ahorro en el tiempo</p>
+        <h2 className="font-semibold">Ahorro en el tiempo</h2>
         <div className="mt-2">
           <ProjectionChart data={savingsData} />
         </div>

@@ -78,8 +78,20 @@ function Ingresos() {
       </div>
 
       {incomes.length === 0 ? (
-        <GlassCard className="p-6 text-center text-sm text-muted-foreground">
-          Cargá tu sueldo y cualquier extra para ver el % que gastás.
+        <GlassCard className="flex flex-col items-center gap-3 p-6 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-cyan/15 text-brand-cyan">
+            <Wallet size={22} />
+          </span>
+          <p className="text-sm text-muted-foreground">
+            Cargá tu sueldo y cualquier extra para ver el % que gastás.
+          </p>
+          <AddIncomeDialog
+            trigger={
+              <Button className="brand-gradient text-white">
+                <Plus size={16} className="mr-1" /> Agregar ingreso
+              </Button>
+            }
+          />
         </GlassCard>
       ) : (
         <GlassCard className="divide-y divide-border p-0">
@@ -108,7 +120,7 @@ function Ingresos() {
   )
 }
 
-function AddIncomeDialog() {
+function AddIncomeDialog({ trigger }: { trigger?: React.ReactNode } = {}) {
   const create = useCreateIncome()
   const v = useValidation<'label' | 'amount'>()
   const [open, setOpen] = useState(false)
@@ -134,9 +146,11 @@ function AddIncomeDialog() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button size="sm" variant="secondary">
-          <Plus size={15} className="mr-1" /> Ingreso
-        </Button>
+        {trigger ?? (
+          <Button size="sm" variant="secondary">
+            <Plus size={15} className="mr-1" /> Ingreso
+          </Button>
+        )}
       </SheetTrigger>
       <SheetContent side="bottom" className="max-h-[92dvh] overflow-y-auto rounded-t-3xl">
         <SheetHeader>
