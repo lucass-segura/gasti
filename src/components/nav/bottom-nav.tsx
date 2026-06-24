@@ -50,17 +50,28 @@ function NavTab({
   icon: typeof House
 }) {
   return (
-    <Link to={to} className="flex flex-1 flex-col items-center gap-1 py-0.5">
+    <Link
+      to={to}
+      aria-label={label}
+      activeProps={{ 'aria-current': 'page' }}
+      className="flex flex-1 flex-col items-center gap-1 py-0.5"
+    >
       {({ isActive }) => (
         <>
-          <Icon
-            size={22}
-            strokeWidth={2.2}
-            className={isActive ? 'text-brand-cyan' : 'text-muted-foreground'}
-          />
+          {/* Pill activo con gradiente de marca: evidente incluso sobre fondo glass */}
           <span
             className={cn(
-              'text-[10px] font-medium',
+              'flex h-9 w-9 items-center justify-center rounded-2xl transition-all duration-200',
+              isActive
+                ? 'nav-active-ring text-white'
+                : 'text-muted-foreground active:scale-90',
+            )}
+          >
+            <Icon size={20} strokeWidth={2.3} />
+          </span>
+          <span
+            className={cn(
+              'text-[10px] font-medium transition-colors',
               isActive ? 'text-foreground' : 'text-muted-foreground',
             )}
           >
