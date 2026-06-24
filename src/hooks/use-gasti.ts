@@ -10,7 +10,9 @@ import {
 import { toast } from 'sonner'
 import { useAuth } from '#/lib/auth/context'
 import { getRepository } from '#/lib/data'
+import { categoryName } from '#/lib/data/catalog'
 import { ensureRate, rateValue } from '#/lib/dolar'
+import { formatMoney } from '#/lib/money'
 import type {
   AlertSettings,
   Currency,
@@ -69,6 +71,7 @@ export function useUpdateProfile() {
     mutationFn: (patch: Partial<Profile>) => repo().updateProfile(userId!, patch),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['profile'] })
+      toast.success('Perfil actualizado')
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -96,9 +99,9 @@ export function useCreateSubscription() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (input: NewSubscription) => repo().createSubscription(userId!, input),
-    onSuccess: () => {
+    onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['subscriptions'] })
-      toast.success('Suscripción agregada')
+      toast.success(`${vars.name} agregada · ${formatMoney(vars.amount, vars.currency)}`)
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -192,9 +195,9 @@ export function useCreateIncome() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (input: NewIncome) => repo().createIncome(userId!, input),
-    onSuccess: () => {
+    onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['incomes'] })
-      toast.success('Ingreso agregado')
+      toast.success(`Ingreso de ${formatMoney(vars.amount, vars.currency)} · ${vars.label}`)
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -253,9 +256,9 @@ export function useCreateAdjustment() {
   return useMutation({
     mutationFn: (input: NewSavingsAdjustment) =>
       repo().createSavingsAdjustment(userId!, input),
-    onSuccess: () => {
+    onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['adjustments'] })
-      toast.success('Ajuste agregado')
+      toast.success(`Ahorro ajustado · ${formatMoney(vars.amount, vars.currency)}`)
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -317,9 +320,9 @@ export function useCreateExpense() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (input: NewExpense) => repo().createExpense(userId!, input),
-    onSuccess: () => {
+    onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['expenses'] })
-      toast.success('Gasto agregado')
+      toast.success(`Gasto de ${formatMoney(vars.amount, vars.currency)} en ${categoryName(vars.categorySlug)}`)
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -351,9 +354,9 @@ export function useCreateInstallment() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (input: NewInstallment) => repo().createInstallment(userId!, input),
-    onSuccess: () => {
+    onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['installments'] })
-      toast.success('Compra en cuotas agregada')
+      toast.success(`${vars.name}: ${vars.installmentsTotal} cuotas de ${formatMoney(vars.installmentAmount, vars.currency)}`)
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -397,9 +400,9 @@ export function useCreateGoal() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (input: NewSavingsGoal) => repo().createGoal(userId!, input),
-    onSuccess: () => {
+    onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['goals'] })
-      toast.success('Meta creada')
+      toast.success(`Meta "${vars.name}" · objetivo ${formatMoney(vars.targetAmount, vars.currency)}`)
     },
     onError: (e) => toast.error((e as Error).message),
   })
@@ -444,7 +447,9 @@ export function useCreateSavingsMovement() {
     onSuccess: (_d, vars) => {
       qc.invalidateQueries({ queryKey: ['movements'] })
       qc.invalidateQueries({ queryKey: ['savings'] })
-      toast.success(vars.kind === 'deposit' ? 'Depósito registrado' : 'Retiro registrado')
+      toast.success(
+        `${vars.kind === 'deposit' ? 'Depósito' : 'Retiro'} de ${formatMoney(vars.amount, vars.currency)}`,
+      )
     },
     onError: (e) => toast.error((e as Error).message),
   })
