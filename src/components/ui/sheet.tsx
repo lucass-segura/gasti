@@ -2,6 +2,7 @@ import * as React from "react"
 import { XIcon } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
+import { useKeyboardInset } from "#/hooks/use-keyboard-inset.ts"
 import { cn } from "#/lib/utils.ts"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
@@ -47,15 +48,38 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  style,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const keyboardInset = useKeyboardInset()
+  const isBottom = side === "bottom"
+
+  // Mobile: al enfocar un input, desplazarlo al centro por encima del teclado.
+  React.useEffect(() => {
+    const root = contentRef.current
+    if (!root) return
+    const onFocusIn = (e: FocusEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && t.matches("input, textarea, select")) {
+        window.setTimeout(
+          () => t.scrollIntoView({ block: "center", behavior: "smooth" }),
+          250,
+        )
+      }
+    }
+    root.addEventListener("focusin", onFocusIn)
+    return () => root.removeEventListener("focusin", onFocusIn)
+  }, [])
+
   return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Content
+        ref={contentRef}
         data-slot="sheet-content"
         className={cn(
           "fixed z-50 flex flex-col gap-4 bg-background shadow-lg transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500",
@@ -69,6 +93,11 @@ function SheetContent({
             "inset-x-0 bottom-0 h-auto border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
           className
         )}
+        style={
+          isBottom && keyboardInset
+            ? { ...style, transform: `translateY(-${keyboardInset}px)` }
+            : style
+        }
         {...props}
       >
         {children}

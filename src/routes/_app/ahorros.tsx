@@ -15,13 +15,12 @@ import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
 import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#/components/ui/dialog'
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '#/components/ui/sheet'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import {
@@ -192,13 +191,13 @@ function MovementDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{kind === 'deposit' ? 'Depositar ahorro' : 'Retirar ahorro'}</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-3">
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>{trigger}</SheetTrigger>
+      <SheetContent side="bottom" className="max-h-[92dvh] overflow-y-auto rounded-t-3xl">
+        <SheetHeader>
+          <SheetTitle>{kind === 'deposit' ? 'Depositar ahorro' : 'Retirar ahorro'}</SheetTitle>
+        </SheetHeader>
+        <div className="space-y-3 px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto</Label>
@@ -231,14 +230,12 @@ function MovementDialog({
             <Label>Nota (opcional)</Label>
             <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={kind === 'deposit' ? 'Ej. aguinaldo' : 'Ej. emergencia'} />
           </div>
-        </div>
-        <DialogFooter>
           <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             {kind === 'deposit' ? 'Depositar' : 'Retirar'}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </div>
+      </SheetContent>
+    </Sheet>
   )
 }
 

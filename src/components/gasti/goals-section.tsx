@@ -8,13 +8,12 @@ import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
 import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#/components/ui/dialog'
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '#/components/ui/sheet'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import {
@@ -155,17 +154,17 @@ function AddGoalDialog() {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
         <Button size="sm" variant="secondary">
           <Plus size={15} className="mr-1" /> Meta
         </Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Nueva meta</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-3">
+      </SheetTrigger>
+      <SheetContent side="bottom" className="max-h-[92dvh] overflow-y-auto rounded-t-3xl">
+        <SheetHeader>
+          <SheetTitle>Nueva meta</SheetTitle>
+        </SheetHeader>
+        <div className="space-y-3 px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
           <div className="space-y-1.5">
             <Label>¿Para qué?</Label>
             <Input
@@ -213,13 +212,11 @@ function AddGoalDialog() {
             />
             <FieldError>{v.shows('date', errors.date)}</FieldError>
           </div>
-        </div>
-        <DialogFooter>
           <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             Crear meta
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </div>
+      </SheetContent>
+    </Sheet>
   )
 }
