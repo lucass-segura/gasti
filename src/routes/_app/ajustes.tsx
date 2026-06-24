@@ -3,6 +3,7 @@ import {
   ChevronRight,
   LogOut,
   PiggyBank,
+  Repeat,
   RotateCcw,
   Wallet,
 } from 'lucide-react'
@@ -43,11 +44,21 @@ function Ajustes() {
 
       <ProfileSection />
 
-      {/* Accesos a las vistas (ya no viven en Ajustes) */}
-      <div className="grid grid-cols-2 gap-3">
-        <NavCard to="/ingresos" icon={Wallet} color="#3BC9FF" label="Ingresos" />
-        <NavCard to="/ahorros" icon={PiggyBank} color="#22C55E" label="Ahorros y metas" />
-      </div>
+      {/* Atajos: acceso persistente a las vistas que no están en la barra inferior */}
+      <section className="space-y-2">
+        <h2 className="px-1 text-sm font-semibold text-muted-foreground">Atajos</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <NavCard to="/ingresos" icon={Wallet} color="#3BC9FF" label="Ingresos" />
+          <NavCard to="/ahorros" icon={PiggyBank} color="#22C55E" label="Ahorros y metas" />
+          <NavCard
+            to="/suscripciones"
+            icon={Repeat}
+            color="#7C5CFC"
+            label="Suscripciones"
+            className="col-span-2"
+          />
+        </div>
+      </section>
 
       <AlertSection />
 
@@ -80,14 +91,16 @@ function NavCard({
   icon: Icon,
   color,
   label,
+  className,
 }: {
-  to: '/ingresos' | '/ahorros'
+  to: '/ingresos' | '/ahorros' | '/suscripciones'
   icon: typeof Wallet
   color: string
   label: string
+  className?: string
 }) {
   return (
-    <Link to={to}>
+    <Link to={to} className={className}>
       <GlassCard className="flex h-full items-center justify-between p-4">
         <div className="flex items-center gap-2.5">
           <span
