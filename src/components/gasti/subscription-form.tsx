@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { BrandLogo } from '#/components/brand/brand-logo'
 import { FieldError } from '#/components/ui-ext/field-error'
@@ -66,6 +67,8 @@ export function SubscriptionForm({
   const [customLogoUrl, setCustomLogoUrl] = useState<string | null>(
     initial?.customLogoUrl ?? null,
   )
+  // Progressive disclosure: campos secundarios colapsados (abiertos si ya hay datos).
+  const [advanced, setAdvanced] = useState(!!initial?.paymentMethod)
 
   function handleLogoFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -132,13 +135,6 @@ export function SubscriptionForm({
         </div>
       </div>
 
-      {!locked && (
-        <div className="space-y-1.5">
-          <Label htmlFor="logo">Logo (opcional)</Label>
-          <Input id="logo" type="file" accept="image/*" onChange={handleLogoFile} />
-        </div>
-      )}
-
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="amount">Monto</Label>
@@ -197,32 +193,55 @@ export function SubscriptionForm({
         </div>
       </div>
 
-      {!locked && (
-        <div className="space-y-1.5">
-          <Label>Categoría</Label>
-          <Select value={categorySlug} onValueChange={setCategorySlug}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {CATEGORIES.map((c) => (
-                <SelectItem key={c.slug} value={c.slug}>
-                  {c.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      )}
-
-      <div className="space-y-1.5">
-        <Label htmlFor="pay">Método de pago (opcional)</Label>
-        <Input
-          id="pay"
-          value={paymentMethod}
-          onChange={(e) => setPaymentMethod(e.target.value)}
-          placeholder="Ej. Tarjeta de crédito"
-        />
+      <div className="space-y-3">
+        <button
+          type="button"
+          onClick={() => setAdvanced((s) => !s)}
+          aria-expanded={advanced}
+          className="flex w-full items-center justify-between text-sm font-medium text-muted-foreground"
+        >
+          Opciones avanzadas
+          <ChevronDown
+            size={16}
+            className={'transition-transform ' + (advanced ? 'rotate-180' : '')}
+          />
+        </button>
+        {advanced && (
+          <div className="space-y-4">
+            {!locked && (
+              <div className="space-y-1.5">
+                <Label htmlFor="logo">Logo (opcional)</Label>
+                <Input id="logo" type="file" accept="image/*" onChange={handleLogoFile} />
+              </div>
+            )}
+            {!locked && (
+              <div className="space-y-1.5">
+                <Label>Categoría</Label>
+                <Select value={categorySlug} onValueChange={setCategorySlug}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIES.map((c) => (
+                      <SelectItem key={c.slug} value={c.slug}>
+                        {c.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+            <div className="space-y-1.5">
+              <Label htmlFor="pay">Método de pago (opcional)</Label>
+              <Input
+                id="pay"
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+                placeholder="Ej. Tarjeta de crédito"
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       <Button
