@@ -143,6 +143,7 @@ function ProfileSection() {
           <Button
             variant="secondary"
             disabled={!name || name === profile?.fullName}
+            loading={update.isPending}
             onClick={() => update.mutate({ fullName: name })}
           >
             Guardar
@@ -195,6 +196,7 @@ function AlertSection() {
           <Button
             variant="secondary"
             disabled={pct == null || pct === data?.salaryThresholdPct}
+            loading={update.isPending}
             onClick={() => update.mutate({ salaryThresholdPct: current })}
           >
             Guardar

@@ -151,6 +151,7 @@ function CurrencyRow({
         <Button
           variant="secondary"
           disabled={!dirty}
+          loading={upsert.isPending}
           onClick={() => upsert.mutate({ currency, patch: { monthlyBase: Number(base) || 0 } })}
         >
           Guardar
@@ -217,7 +218,7 @@ function MovementDialog({
           </div>
         </div>
         <DialogFooter>
-          <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+          <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             {kind === 'deposit' ? 'Depositar' : 'Retirar'}
           </Button>
         </DialogFooter>

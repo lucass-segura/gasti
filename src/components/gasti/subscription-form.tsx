@@ -208,7 +208,8 @@ export function SubscriptionForm({
       <Button
         type="submit"
         className="w-full brand-gradient text-white"
-        disabled={submitting}
+        loading={submitting}
+        loadingText="Guardando…"
       >
         {submitLabel}
       </Button>

@@ -169,7 +169,8 @@ function Detail() {
 
       <Button
         className="w-full brand-gradient py-6 text-base text-white"
-        disabled={markPaid.isPending}
+        loading={markPaid.isPending}
+        loadingText="Guardando…"
         onClick={() =>
           markPaid.mutate({
             id: sub.id,

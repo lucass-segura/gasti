@@ -263,7 +263,7 @@ function GastoForm({ onDone }: { onDone: () => void }) {
       <Field label={kind === 'recurring' ? 'Fecha de inicio' : 'Fecha'}>
         <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       </Field>
-      <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+      <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
         Agregar gasto
       </Button>
     </div>
@@ -326,7 +326,7 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
           en {Math.round(n)} cuotas de {formatMoney(per, currency)}.
         </p>
       )}
-      <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+      <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
         Agregar compra
       </Button>
     </div>
@@ -381,7 +381,7 @@ function IngresoForm({ onDone }: { onDone: () => void }) {
           </SelectContent>
         </Select>
       </div>
-      <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+      <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
         Agregar ingreso
       </Button>
     </div>
@@ -437,7 +437,7 @@ function AhorroForm({ onDone }: { onDone: () => void }) {
       <Field label="Nota (opcional)">
         <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ej. aguinaldo" />
       </Field>
-      <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+      <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
         Sumar al ahorro
       </Button>
     </div>

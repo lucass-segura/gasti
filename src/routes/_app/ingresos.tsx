@@ -168,7 +168,7 @@ function AddIncomeDialog() {
           </div>
         </div>
         <DialogFooter>
-          <Button className="w-full brand-gradient text-white" disabled={create.isPending} onClick={submit}>
+          <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             Agregar ingreso
           </Button>
         </DialogFooter>
