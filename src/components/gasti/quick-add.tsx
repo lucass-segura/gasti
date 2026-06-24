@@ -15,6 +15,7 @@ import {
   type ReactNode,
 } from 'react'
 import { FieldError } from '#/components/ui-ext/field-error'
+import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -258,13 +259,12 @@ function GastoForm({ onDone }: { onDone: () => void }) {
       </Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="Monto" error={v.shows('amount', errors.amount)}>
-          <Input
-            inputMode="decimal"
+          <MoneyInput
+            currency={currency}
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={setAmount}
             onBlur={() => v.touch('amount')}
             aria-invalid={!!v.shows('amount', errors.amount)}
-            placeholder="0"
           />
         </Field>
         <CurrencySelect value={currency} onChange={setCurrency} />
@@ -341,13 +341,12 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
       </Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="Valor de la cuota" error={v.shows('amount', errors.amount)}>
-          <Input
-            inputMode="decimal"
+          <MoneyInput
+            currency={currency}
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={setAmount}
             onBlur={() => v.touch('amount')}
             aria-invalid={!!v.shows('amount', errors.amount)}
-            placeholder="0"
           />
         </Field>
         <Field label="Cantidad de cuotas" error={v.shows('total', errors.total)}>
@@ -424,13 +423,12 @@ function IngresoForm({ onDone }: { onDone: () => void }) {
       </Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="Monto" error={v.shows('amount', errors.amount)}>
-          <Input
-            inputMode="decimal"
+          <MoneyInput
+            currency={currency}
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={setAmount}
             onBlur={() => v.touch('amount')}
             aria-invalid={!!v.shows('amount', errors.amount)}
-            placeholder="0"
           />
         </Field>
         <CurrencySelect value={currency} onChange={setCurrency} />
@@ -491,13 +489,12 @@ function AhorroForm({ onDone }: { onDone: () => void }) {
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2">
         <Field label="Monto" error={v.shows('amount', errors.amount)}>
-          <Input
-            inputMode="decimal"
+          <MoneyInput
+            currency={currency}
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={setAmount}
             onBlur={() => v.touch('amount')}
             aria-invalid={!!v.shows('amount', errors.amount)}
-            placeholder="0"
           />
         </Field>
         <CurrencySelect value={currency} onChange={setCurrency} />

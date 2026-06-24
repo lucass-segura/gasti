@@ -6,6 +6,7 @@ import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { AnimatedProgress } from '#/components/ui-ext/animated-progress'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
+import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
 import {
   Sheet,
@@ -179,13 +180,12 @@ function AddGoalDialog() {
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto objetivo</Label>
-              <Input
-                inputMode="decimal"
+              <MoneyInput
+                currency={currency}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={setAmount}
                 onBlur={() => v.touch('amount')}
                 aria-invalid={!!v.shows('amount', errors.amount)}
-                placeholder="2000000"
               />
               <FieldError>{v.shows('amount', errors.amount)}</FieldError>
             </div>

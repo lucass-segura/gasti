@@ -13,6 +13,7 @@ import { GoalsSection } from '#/components/gasti/goals-section'
 import { CountUp } from '#/components/ui-ext/count-up'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
+import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
 import {
   Sheet,
@@ -147,7 +148,7 @@ function CurrencyRow({
       <div className="mt-3 flex items-end gap-2">
         <div className="flex-1 space-y-1">
           <Label className="text-xs text-muted-foreground">Aporte mensual (proyección)</Label>
-          <Input inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} />
+          <MoneyInput currency={currency} value={base} onChange={setBase} />
         </div>
         <Button
           variant="secondary"
@@ -201,13 +202,12 @@ function MovementDialog({
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto</Label>
-              <Input
-                inputMode="decimal"
+              <MoneyInput
+                currency={currency}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={setAmount}
                 onBlur={() => v.touch('amount')}
                 aria-invalid={!!v.shows('amount', errors.amount)}
-                placeholder="0"
               />
               <FieldError>{v.shows('amount', errors.amount)}</FieldError>
             </div>

@@ -5,6 +5,7 @@ import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { CountUp } from '#/components/ui-ext/count-up'
 import { FieldError } from '#/components/ui-ext/field-error'
+import { MoneyInput } from '#/components/ui-ext/money-input'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
 import {
@@ -156,13 +157,12 @@ function AddIncomeDialog() {
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <Label>Monto</Label>
-              <Input
-                inputMode="decimal"
+              <MoneyInput
+                currency={currency}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={setAmount}
                 onBlur={() => v.touch('amount')}
                 aria-invalid={!!v.shows('amount', errors.amount)}
-                placeholder="0"
               />
               <FieldError>{v.shows('amount', errors.amount)}</FieldError>
             </div>

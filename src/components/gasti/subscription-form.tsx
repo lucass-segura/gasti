@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BrandLogo } from '#/components/brand/brand-logo'
 import { FieldError } from '#/components/ui-ext/field-error'
+import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
@@ -141,14 +142,13 @@ export function SubscriptionForm({
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="amount">Monto</Label>
-          <Input
+          <MoneyInput
             id="amount"
-            inputMode="decimal"
+            currency={currency}
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={setAmount}
             onBlur={() => v.touch('amount')}
             aria-invalid={!!v.shows('amount', errors.amount)}
-            placeholder="0"
           />
           <FieldError>{v.shows('amount', errors.amount)}</FieldError>
         </div>
