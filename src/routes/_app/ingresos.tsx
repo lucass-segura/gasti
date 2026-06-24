@@ -2,6 +2,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowLeft, Plus, Trash2, Wallet } from 'lucide-react'
 import { useState } from 'react'
 import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
+import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { CountUp } from '#/components/ui-ext/count-up'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Button } from '#/components/ui/button'
@@ -51,11 +52,14 @@ function Ingresos() {
 
   return (
     <div className="space-y-5">
-      <header className="flex items-center gap-3">
-        <Link to="/home" className="text-muted-foreground">
-          <ArrowLeft size={20} />
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Ingresos</h1>
+      <header className="space-y-2">
+        <Breadcrumb items={[{ label: 'Inicio', to: '/home' }, { label: 'Ingresos' }]} />
+        <div className="flex items-center gap-3">
+          <Link to="/home" aria-label="Volver al inicio" className="text-muted-foreground">
+            <ArrowLeft size={20} />
+          </Link>
+          <h1 className="text-2xl font-bold tracking-tight">Ingresos</h1>
+        </div>
       </header>
 
       <GlassCard glow className="p-5">

@@ -2,6 +2,7 @@ import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Check, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { BrandLogo } from '#/components/brand/brand-logo'
+import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { SubscriptionForm } from '#/components/gasti/subscription-form'
 import { logoPropsFor } from '#/components/gasti/subscription-row'
 import { AnimatedProgress } from '#/components/ui-ext/animated-progress'
@@ -82,8 +83,14 @@ function Detail() {
 
   return (
     <div className="space-y-5">
+      <Breadcrumb
+        items={[
+          { label: 'Suscripciones', to: '/suscripciones' },
+          { label: sub.name },
+        ]}
+      />
       <header className="flex items-center justify-between">
-        <Link to="/suscripciones" className="text-muted-foreground">
+        <Link to="/suscripciones" aria-label="Volver a suscripciones" className="text-muted-foreground">
           <ArrowLeft size={20} />
         </Link>
         <div className="flex gap-2">

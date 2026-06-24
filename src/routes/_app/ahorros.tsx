@@ -8,6 +8,7 @@ import {
 import { useState } from 'react'
 import { GastiCharacter } from '#/components/brand/gasti-character'
 import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
+import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { GoalsSection } from '#/components/gasti/goals-section'
 import { CountUp } from '#/components/ui-ext/count-up'
 import { GlassCard } from '#/components/ui-ext/glass-card'
@@ -55,11 +56,14 @@ function Ahorros() {
 
   return (
     <div className="space-y-5">
-      <header className="flex items-center gap-3">
-        <Link to="/home" className="text-muted-foreground">
-          <ArrowLeft size={20} />
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Ahorros</h1>
+      <header className="space-y-2">
+        <Breadcrumb items={[{ label: 'Inicio', to: '/home' }, { label: 'Ahorros' }]} />
+        <div className="flex items-center gap-3">
+          <Link to="/home" aria-label="Volver al inicio" className="text-muted-foreground">
+            <ArrowLeft size={20} />
+          </Link>
+          <h1 className="text-2xl font-bold tracking-tight">Ahorros</h1>
+        </div>
       </header>
 
       {/* Total */}

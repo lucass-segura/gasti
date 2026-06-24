@@ -2,6 +2,7 @@ import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Plus, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { BrandLogo } from '#/components/brand/brand-logo'
+import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { SubscriptionForm } from '#/components/gasti/subscription-form'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { Input } from '#/components/ui/input'
@@ -36,6 +37,13 @@ function Nueva() {
     const catalogItem = selected === 'custom' ? null : selected
     return (
       <div className="space-y-4">
+        <Breadcrumb
+          items={[
+            { label: 'Suscripciones', to: '/suscripciones' },
+            { label: 'Nueva', to: '/suscripciones/nueva' },
+            { label: catalogItem ? catalogItem.name : 'Personalizada' },
+          ]}
+        />
         <button
           type="button"
           onClick={() => setSelected(null)}
