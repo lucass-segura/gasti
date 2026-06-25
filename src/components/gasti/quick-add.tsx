@@ -5,6 +5,7 @@ import {
   PiggyBank,
   Receipt,
   Repeat,
+  Sparkles,
   Wallet,
 } from 'lucide-react'
 import { useCallback, useState, type ReactNode } from 'react'
@@ -13,6 +14,7 @@ import {
   type QuickAddType,
 } from '#/components/gasti/quick-add-context'
 import { DateInput } from '#/components/ui-ext/date-input'
+import { GastiCharacter } from '#/components/brand/gasti-character'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
@@ -39,8 +41,9 @@ import {
 } from '#/hooks/use-gasti'
 import { useValidation } from '#/hooks/use-validation'
 import { currentMonthISO, todayISO } from '#/lib/billing'
-import { CATEGORIES } from '#/lib/data/catalog'
+import { CATEGORIES, categoryName } from '#/lib/data/catalog'
 import { formatMoney } from '#/lib/money'
+import { parseExpense } from '#/lib/parse-expense'
 import type {
   AdjustmentType,
   Currency,
@@ -211,6 +214,24 @@ function GastoForm({ onDone }: { onDone: () => void }) {
   const [kind, setKind] = useState<ExpenseKind>('one_time')
   const [date, setDate] = useState(todayISO())
 
+  // Bot: carga por lenguaje natural ("gasté 2500 en el súper")
+  const [nl, setNl] = useState('')
+  const [understood, setUnderstood] = useState<string | null>(null)
+  const runBot = () => {
+    if (!nl.trim()) return
+    const p = parseExpense(nl)
+    if (p.name) setName(p.name)
+    if (p.amount != null) setAmount(String(p.amount))
+    setCurrency(p.currency)
+    setCategory(p.categorySlug ?? 'servicios')
+    const bits: string[] = []
+    if (p.amount != null) bits.push(formatMoney(p.amount, p.currency))
+    if (p.categorySlug) bits.push(categoryName(p.categorySlug))
+    setUnderstood(
+      bits.length ? bits.join(' · ') : 'No le agarré el monto 🤔 cargalo a mano',
+    )
+  }
+
   const errors = {
     name: name.trim() ? null : 'Poné un nombre',
     amount: Number(amount) > 0 ? null : 'Ingresá un monto válido',
@@ -236,6 +257,43 @@ function GastoForm({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="space-y-3">
+      {/* Bot: contale a Gasti en lenguaje natural y completa el form */}
+      <div className="space-y-2 rounded-2xl border border-brand-violet/25 bg-brand-violet/5 p-3">
+        <div className="flex items-center gap-2">
+          <GastiCharacter mood="feliz" size={26} float={false} className="shrink-0" />
+          <p className="text-xs text-muted-foreground">
+            Contámelo y lo completo solo. Ej:{' '}
+            <span className="text-foreground">gasté 2.500 en el súper</span>
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Input
+            value={nl}
+            onChange={(e) => setNl(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                runBot()
+              }
+            }}
+            placeholder="Escribile a Gasti…"
+          />
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={runBot}
+            aria-label="Interpretar"
+          >
+            <Sparkles size={16} />
+          </Button>
+        </div>
+        {understood && (
+          <p className="text-xs text-positive">
+            Entendí: {understood} — revisá y confirmá 👇
+          </p>
+        )}
+      </div>
+
       <Field label="Nombre" error={v.shows('name', errors.name)}>
         <Input
           value={name}
