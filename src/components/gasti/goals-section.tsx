@@ -206,7 +206,7 @@ function AddGoalDialog() {
             <DateInput
               min={todayISO()}
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={setDate}
               onBlur={() => v.touch('date')}
               aria-invalid={!!v.shows('date', errors.date)}
             />

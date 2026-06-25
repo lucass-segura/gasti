@@ -238,7 +238,7 @@ function MovementDialog({
           </div>
           <div className="space-y-1.5">
             <Label>Fecha</Label>
-            <DateInput value={date} onChange={(e) => setDate(e.target.value)} />
+            <DateInput value={date} onChange={setDate} />
           </div>
           <div className="space-y-1.5">
             <Label>Nota (opcional)</Label>

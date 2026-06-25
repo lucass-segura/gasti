@@ -163,20 +163,6 @@
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum';
   }
-
-  /* Date input (<DateInput>): el indicador nativo del picker se expande
-     transparente sobre todo el campo, así un tap en cualquier parte abre el
-     calendario. El ícono visible lo dibuja el componente. color-scheme global
-     ya hace que el valor y el calendario sigan el tema claro/oscuro. */
-  input[type='date'].date-input::-webkit-calendar-picker-indicator {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    cursor: pointer;
-    opacity: 0;
-  }
 }
 
 /* ── Utilidades de marca ─────────────────────────────────────────────── */

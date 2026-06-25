@@ -270,7 +270,7 @@ function GastoForm({ onDone }: { onDone: () => void }) {
         </div>
       </div>
       <Field label={kind === 'recurring' ? 'Fecha de inicio' : 'Fecha'}>
-        <DateInput value={date} onChange={(e) => setDate(e.target.value)} />
+        <DateInput value={date} onChange={setDate} />
       </Field>
       <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
         Agregar gasto
@@ -351,7 +351,7 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
       <div className="grid grid-cols-2 gap-2">
         <CurrencySelect value={currency} onChange={setCurrency} />
         <Field label="1ª cuota">
-          <DateInput value={start} onChange={(e) => setStart(e.target.value)} />
+          <DateInput value={start} onChange={setStart} />
         </Field>
       </div>
       <CategorySelect value={category} onChange={setCategory} />

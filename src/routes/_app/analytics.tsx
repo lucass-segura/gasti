@@ -111,11 +111,11 @@ function Analytics() {
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1.5">
             <label className="text-xs text-muted-foreground">Desde</label>
-            <DateInput value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
+            <DateInput value={from} max={to} onChange={setFrom} />
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-muted-foreground">Hasta</label>
-            <DateInput value={to} min={from} onChange={(e) => setTo(e.target.value)} />
+            <DateInput value={to} min={from} onChange={setTo} />
           </div>
         </div>
       </GlassCard>
