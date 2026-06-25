@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { CalendarDays, ChartColumnBig, House, Plus, Settings } from 'lucide-react'
-import { useQuickAdd } from '#/components/gasti/quick-add'
+import { useQuickAdd } from '#/components/gasti/quick-add-context'
 import { cn } from '#/lib/utils'
 
 const LEFT = [

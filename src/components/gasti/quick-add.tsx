@@ -7,13 +7,11 @@ import {
   Repeat,
   Wallet,
 } from 'lucide-react'
+import { useCallback, useState, type ReactNode } from 'react'
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useState,
-  type ReactNode,
-} from 'react'
+  QuickAddContext,
+  type QuickAddType,
+} from '#/components/gasti/quick-add-context'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
@@ -49,7 +47,7 @@ import type {
   IncomeType,
 } from '#/lib/data/types'
 
-type QuickType = 'gasto' | 'cuota' | 'ingreso' | 'ahorro' | null
+type QuickType = QuickAddType | null
 
 const OPTIONS = [
   { key: 'gasto', label: 'Gasto', desc: 'Suelto o mensual', icon: Receipt, color: '#FF5C7A' },
@@ -57,17 +55,6 @@ const OPTIONS = [
   { key: 'ingreso', label: 'Ingreso', desc: 'Sueldo o extra', icon: Wallet, color: '#22C55E' },
   { key: 'ahorro', label: 'Ahorro', desc: 'Plata que guardás', icon: PiggyBank, color: '#3BC9FF' },
 ] as const
-
-interface QuickAddApi {
-  open: (type?: Exclude<QuickType, null>) => void
-}
-const QuickAddContext = createContext<QuickAddApi | null>(null)
-
-export function useQuickAdd(): QuickAddApi {
-  const ctx = useContext(QuickAddContext)
-  if (!ctx) throw new Error('useQuickAdd debe usarse dentro de <QuickAddProvider>')
-  return ctx
-}
 
 export function QuickAddProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
