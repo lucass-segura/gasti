@@ -11,6 +11,7 @@ import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { Breadcrumb } from '#/components/nav/breadcrumb'
 import { GoalsSection } from '#/components/gasti/goals-section'
 import { CountUp } from '#/components/ui-ext/count-up'
+import { DateInput } from '#/components/ui-ext/date-input'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { MoneyInput } from '#/components/ui-ext/money-input'
@@ -237,7 +238,7 @@ function MovementDialog({
           </div>
           <div className="space-y-1.5">
             <Label>Fecha</Label>
-            <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <DateInput value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
           <div className="space-y-1.5">
             <Label>Nota (opcional)</Label>

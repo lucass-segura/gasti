@@ -4,8 +4,8 @@ import { useMemo, useState } from 'react'
 import { MonthlyBars } from '#/components/gasti/bar-chart'
 import { ProjectionChart } from '#/components/gasti/projection-chart'
 import { CountUp } from '#/components/ui-ext/count-up'
+import { DateInput } from '#/components/ui-ext/date-input'
 import { GlassCard } from '#/components/ui-ext/glass-card'
-import { Input } from '#/components/ui/input'
 import {
   useDisplayCurrency,
   useExpenses,
@@ -111,11 +111,11 @@ function Analytics() {
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1.5">
             <label className="text-xs text-muted-foreground">Desde</label>
-            <Input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
+            <DateInput value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-muted-foreground">Hasta</label>
-            <Input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />
+            <DateInput value={to} min={from} onChange={(e) => setTo(e.target.value)} />
           </div>
         </div>
       </GlassCard>

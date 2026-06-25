@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { GastiCharacter } from '#/components/brand/gasti-character'
 import { ConfirmDialog } from '#/components/gasti/confirm-dialog'
 import { AnimatedProgress } from '#/components/ui-ext/animated-progress'
+import { DateInput } from '#/components/ui-ext/date-input'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { GlassCard } from '#/components/ui-ext/glass-card'
 import { MoneyInput } from '#/components/ui-ext/money-input'
@@ -202,8 +203,7 @@ function AddGoalDialog() {
           </div>
           <div className="space-y-1.5">
             <Label>Fecha límite</Label>
-            <Input
-              type="date"
+            <DateInput
               min={todayISO()}
               value={date}
               onChange={(e) => setDate(e.target.value)}

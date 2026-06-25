@@ -12,6 +12,7 @@ import {
   QuickAddContext,
   type QuickAddType,
 } from '#/components/gasti/quick-add-context'
+import { DateInput } from '#/components/ui-ext/date-input'
 import { FieldError } from '#/components/ui-ext/field-error'
 import { MoneyInput } from '#/components/ui-ext/money-input'
 import { Button } from '#/components/ui/button'
@@ -269,7 +270,7 @@ function GastoForm({ onDone }: { onDone: () => void }) {
         </div>
       </div>
       <Field label={kind === 'recurring' ? 'Fecha de inicio' : 'Fecha'}>
-        <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <DateInput value={date} onChange={(e) => setDate(e.target.value)} />
       </Field>
       <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
         Agregar gasto
@@ -350,7 +351,7 @@ function CuotaForm({ onDone }: { onDone: () => void }) {
       <div className="grid grid-cols-2 gap-2">
         <CurrencySelect value={currency} onChange={setCurrency} />
         <Field label="1ª cuota">
-          <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+          <DateInput value={start} onChange={(e) => setStart(e.target.value)} />
         </Field>
       </div>
       <CategorySelect value={category} onChange={setCategory} />
