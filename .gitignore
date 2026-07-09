@@ -19,3 +19,4 @@ todos.json
 # Config local de MCP y material de referencia
 .mcp.json
 capturas/
+.vercel
