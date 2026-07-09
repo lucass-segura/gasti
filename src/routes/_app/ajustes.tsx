@@ -48,12 +48,11 @@ function Ajustes() {
       <section className="space-y-2">
         <h2 className="px-1 text-sm font-semibold text-muted-foreground">Atajos</h2>
         <div className="grid grid-cols-2 gap-3">
-          <NavCard to="/ingresos" icon={Wallet} color="#3BC9FF" label="Ingresos" />
-          <NavCard to="/ahorros" icon={PiggyBank} color="#22C55E" label="Ahorros y metas" />
+          <NavCard to="/ingresos" icon={Wallet} label="Ingresos" />
+          <NavCard to="/ahorros" icon={PiggyBank} label="Ahorros y metas" />
           <NavCard
             to="/suscripciones"
             icon={Repeat}
-            color="#7C5CFC"
             label="Suscripciones"
             className="col-span-2"
           />
@@ -61,14 +60,6 @@ function Ajustes() {
       </section>
 
       <AlertSection />
-
-      <GlassCard className="p-4 text-sm text-muted-foreground">
-        <p className="font-medium text-foreground">Modo offline</p>
-        <p className="mt-1">
-          Estás usando la cache local (sin conexión). Para sincronizar con la nube
-          y habilitar Google, seguí <code>CONNECTION.md</code>.
-        </p>
-      </GlassCard>
 
       <ResetSection />
 
@@ -89,13 +80,11 @@ function Ajustes() {
 function NavCard({
   to,
   icon: Icon,
-  color,
   label,
   className,
 }: {
   to: '/ingresos' | '/ahorros' | '/suscripciones'
   icon: typeof Wallet
-  color: string
   label: string
   className?: string
 }) {
@@ -103,10 +92,7 @@ function NavCard({
     <Link to={to} className={className}>
       <GlassCard className="flex h-full items-center justify-between p-4">
         <div className="flex items-center gap-2.5">
-          <span
-            className="flex h-9 w-9 items-center justify-center rounded-xl"
-            style={{ backgroundColor: `${color}22`, color }}
-          >
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-foreground/70">
             <Icon size={18} />
           </span>
           <span className="text-sm font-semibold">{label}</span>
@@ -127,7 +113,7 @@ function ProfileSection() {
   return (
     <GlassCard className="space-y-4 p-5">
       <div className="flex items-center gap-3">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-xl font-bold text-white">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-neon text-xl font-bold text-neon-ink">
           {(profile?.fullName ?? 'P').charAt(0).toUpperCase()}
         </span>
         <div>

@@ -1,40 +1,47 @@
 import { Link } from '@tanstack/react-router'
-import { CalendarDays, ChartColumnBig, House, Plus, Settings } from 'lucide-react'
+import {
+  ChartNoAxesCombined,
+  ChartPie,
+  Clock,
+  House,
+  LayoutGrid,
+  Plus,
+} from 'lucide-react'
+import { motion } from 'motion/react'
 import { useQuickAdd } from '#/components/gasti/quick-add-context'
 import { cn } from '#/lib/utils'
 
-const LEFT = [
+const TABS = [
   { to: '/home', label: 'Home', icon: House },
-  { to: '/calendario', label: 'Calendario', icon: CalendarDays },
+  { to: '/analytics', label: 'Analytics', icon: ChartPie },
+  { to: '/ahorros', label: 'Ahorros', icon: ChartNoAxesCombined },
+  { to: '/calendario', label: 'Calendario', icon: Clock },
+  { to: '/ajustes', label: 'Ajustes', icon: LayoutGrid },
 ] as const
-const RIGHT = [
-  { to: '/analytics', label: 'Analytics', icon: ChartColumnBig },
-  { to: '/ajustes', label: 'Ajustes', icon: Settings },
-] as const
+
+const SPRING = { type: 'spring', bounce: 0.22, duration: 0.55 } as const
 
 export function BottomNav() {
   const quick = useQuickAdd()
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom)+0.6rem)]">
-      <div className="mx-auto flex max-w-md items-center justify-around rounded-[26px] glass-strong px-1.5 py-2 shadow-lg">
-        {LEFT.map((t) => (
-          <NavTab key={t.to} {...t} />
-        ))}
-
-        <div className="flex flex-1 justify-center">
-          <button
-            type="button"
-            onClick={() => quick.open()}
-            aria-label="Agregar"
-            className="-mt-9 flex h-16 w-16 items-center justify-center rounded-full brand-gradient text-white shadow-lg shadow-brand-violet/40 ring-4 ring-[var(--bg-base)] transition active:scale-90"
-          >
-            <Plus size={28} strokeWidth={2.6} />
-          </button>
+    <nav className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
+      <div className="mx-auto flex max-w-md items-center gap-3">
+        {/* Píldora blanca con los tabs */}
+        <div className="flex flex-1 items-center justify-between rounded-full glass-strong px-2 py-2">
+          {TABS.map((t) => (
+            <NavTab key={t.to} {...t} />
+          ))}
         </div>
 
-        {RIGHT.map((t) => (
-          <NavTab key={t.to} {...t} />
-        ))}
+        {/* Botón negro separado: agregar con el bot */}
+        <button
+          type="button"
+          onClick={() => quick.open()}
+          aria-label="Agregar movimiento"
+          className="glow-neon flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-ink text-neon transition active:scale-90 dark:ring-1 dark:ring-white/15"
+        >
+          <Plus size={26} strokeWidth={2.6} />
+        </button>
       </div>
     </nav>
   )
@@ -45,7 +52,7 @@ function NavTab({
   label,
   icon: Icon,
 }: {
-  to: '/home' | '/calendario' | '/analytics' | '/ajustes'
+  to: (typeof TABS)[number]['to']
   label: string
   icon: typeof House
 }) {
@@ -54,30 +61,27 @@ function NavTab({
       to={to}
       aria-label={label}
       activeProps={{ 'aria-current': 'page' }}
-      className="flex flex-1 flex-col items-center gap-1 py-0.5"
+      className="flex flex-1 justify-center"
     >
       {({ isActive }) => (
-        <>
-          {/* Pill activo con gradiente de marca: evidente incluso sobre fondo glass */}
-          <span
+        <span className="relative flex h-12 w-12 items-center justify-center">
+          {/* Círculo activo que "viaja" entre tabs (morph) */}
+          {isActive && (
+            <motion.span
+              layoutId="nav-active"
+              transition={SPRING}
+              className="absolute inset-0 rounded-full nav-active-ring"
+            />
+          )}
+          <Icon
+            size={21}
+            strokeWidth={isActive ? 2.5 : 2}
             className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-2xl transition-all duration-200',
-              isActive
-                ? 'nav-active-ring text-white'
-                : 'text-muted-foreground active:scale-90',
+              'relative transition-colors duration-200',
+              isActive ? 'text-foreground' : 'text-muted-foreground/70',
             )}
-          >
-            <Icon size={20} strokeWidth={2.3} />
-          </span>
-          <span
-            className={cn(
-              'text-[10px] font-medium transition-colors',
-              isActive ? 'text-foreground' : 'text-muted-foreground',
-            )}
-          >
-            {label}
-          </span>
-        </>
+          />
+        </span>
       )}
     </Link>
   )

@@ -18,13 +18,14 @@ function ConnectionWatcher() {
       return
     }
     if (!online) {
-      toast.error('Sin conexión — estás en modo offline.', {
+      // Aviso breve: el estado persistente ya lo muestra el OfflineBanner.
+      toast.warning('Sin conexión — tus cambios se guardan en el dispositivo.', {
         id: 'offline',
-        duration: Infinity,
+        duration: 3500,
       })
     } else {
       toast.dismiss('offline')
-      toast.success('Volvió la conexión')
+      toast.success('Volvió la conexión', { duration: 2000 })
     }
   }, [online])
   return null
@@ -43,7 +44,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <QuickAddProvider>
           {children}
           <ConnectionWatcher />
-          <Toaster position="top-center" richColors closeButton />
+          <Toaster position="top-center" duration={2500} closeButton />
         </QuickAddProvider>
       </AuthProvider>
     </ThemeProvider>

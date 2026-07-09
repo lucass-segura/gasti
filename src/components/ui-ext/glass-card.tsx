@@ -22,7 +22,7 @@ export function GlassCard({
   return (
     <div
       className={cn(
-        'glass rounded-3xl',
+        'glass rounded-[28px]',
         glow && 'glow-brand',
         tint && TINTS[tint],
         className,

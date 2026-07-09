@@ -98,7 +98,7 @@ function Nueva() {
         className="w-full"
       >
         <GlassCard glow className="flex items-center gap-3 p-4">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl brand-gradient text-white">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl btn-neon">
             <Plus size={22} />
           </span>
           <div className="text-left">

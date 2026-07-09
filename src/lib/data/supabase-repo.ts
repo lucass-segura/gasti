@@ -43,6 +43,8 @@ const num = (v: unknown) => (v == null ? 0 : Number(v))
 const profileFrom = (r: Row): Profile => ({
   id: r.id, email: r.email, fullName: r.full_name, avatarUrl: r.avatar_url,
   displayCurrency: r.display_currency, theme: r.theme,
+  username: r.username ?? null, pinHash: r.pin_hash ?? null,
+  pinLastUsedAt: r.pin_last_used_at ?? null,
   createdAt: r.created_at, updatedAt: r.updated_at,
 })
 const subFrom = (r: Row): Subscription => ({
@@ -137,6 +139,9 @@ export class SupabaseRepository implements DataRepository {
     if (patch.avatarUrl !== undefined) row.avatar_url = patch.avatarUrl
     if (patch.displayCurrency !== undefined) row.display_currency = patch.displayCurrency
     if (patch.theme !== undefined) row.theme = patch.theme
+    if (patch.username !== undefined) row.username = patch.username
+    if (patch.pinHash !== undefined) row.pin_hash = patch.pinHash
+    if (patch.pinLastUsedAt !== undefined) row.pin_last_used_at = patch.pinLastUsedAt
     const data = unwrap(await this.sb.from('profiles').update(row).eq('id', userId).select().single())
     return profileFrom(data)
   }

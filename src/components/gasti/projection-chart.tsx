@@ -1,5 +1,4 @@
 import { AreaSeries, ColorType, createChart } from 'lightweight-charts'
-import { useTheme } from 'next-themes'
 import { useEffect, useRef } from 'react'
 
 export interface ChartPoint {
@@ -7,42 +6,46 @@ export interface ChartPoint {
   value: number
 }
 
-/** Gráfico de proyección de ahorro (lightweight-charts de TradingView). */
+/**
+ * Proyección de ahorro como sparkline minimalista: sin ejes ni grilla — los
+ * valores clave (hoy / proyectado) se muestran como texto fuera del gráfico.
+ */
 export function ProjectionChart({ data }: { data: ChartPoint[] }) {
   const ref = useRef<HTMLDivElement>(null)
-  const { resolvedTheme } = useTheme()
 
   useEffect(() => {
     const el = ref.current
     if (!el || typeof window === 'undefined') return
-    const dark = resolvedTheme !== 'light'
 
     const chart = createChart(el, {
-      height: 220,
+      height: 140,
       width: el.clientWidth,
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: dark ? '#9A9AA8' : '#6A6A78',
         attributionLogo: false,
-        fontFamily: 'Inter Variable, sans-serif',
       },
       grid: {
         vertLines: { visible: false },
-        horzLines: { color: dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' },
+        horzLines: { visible: false },
       },
-      rightPriceScale: { borderVisible: false },
-      timeScale: { borderVisible: false, fixLeftEdge: true, fixRightEdge: true },
+      rightPriceScale: { visible: false },
+      leftPriceScale: { visible: false },
+      timeScale: { visible: false, fixLeftEdge: true, fixRightEdge: true },
       handleScroll: false,
       handleScale: false,
-      crosshair: { horzLine: { visible: false }, vertLine: { labelVisible: false } },
+      crosshair: {
+        horzLine: { visible: false, labelVisible: false },
+        vertLine: { visible: false, labelVisible: false },
+      },
     })
 
     const series = chart.addSeries(AreaSeries, {
-      lineColor: '#7C5CFC',
-      topColor: 'rgba(124, 92, 252, 0.45)',
-      bottomColor: 'rgba(59, 201, 255, 0.02)',
-      lineWidth: 2,
+      lineColor: '#AE33FF',
+      topColor: 'rgba(174, 51, 255, 0.25)',
+      bottomColor: 'rgba(174, 51, 255, 0.02)',
+      lineWidth: 3,
       priceLineVisible: false,
+      crosshairMarkerVisible: false,
     })
     series.setData(data)
     chart.timeScale().fitContent()
@@ -53,7 +56,7 @@ export function ProjectionChart({ data }: { data: ChartPoint[] }) {
       window.removeEventListener('resize', onResize)
       chart.remove()
     }
-  }, [data, resolvedTheme])
+  }, [data])
 
   return <div ref={ref} className="w-full" />
 }

@@ -1,8 +1,8 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gasti">
   <defs>
     <linearGradient id="mBody" x1="120" y1="90" x2="400" y2="430" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8B6CFF"/>
-      <stop offset="1" stop-color="#3BC9FF"/>
+      <stop stop-color="#C77DFF"/>
+      <stop offset="1" stop-color="#8A2BE2"/>
     </linearGradient>
     <radialGradient id="mGloss" cx="0.35" cy="0.28" r="0.5">
       <stop stop-color="#FFFFFF" stop-opacity="0.55"/>

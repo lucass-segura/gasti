@@ -1,57 +1,88 @@
-import { ColorType, HistogramSeries, createChart } from 'lightweight-charts'
-import { useTheme } from 'next-themes'
-import { useEffect, useRef } from 'react'
+import { useMemo, useState } from 'react'
+import { cn } from '#/lib/utils'
 
 export interface BarPoint {
   time: string // 'YYYY-MM-DD'
   value: number
 }
 
-/** Gráfico de barras mensual (gastos por mes) — lightweight-charts. */
-export function MonthlyBars({ data }: { data: BarPoint[] }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const { resolvedTheme } = useTheme()
+const MES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const LETRA = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof window === 'undefined') return
-    const dark = resolvedTheme !== 'light'
+const monthIdx = (time: string) => Number(time.slice(5, 7)) - 1
+const labelFor = (time: string) => `${MES_CORTO[monthIdx(time)]} ${time.slice(0, 4)}`
 
-    const chart = createChart(el, {
-      height: 200,
-      width: el.clientWidth,
-      layout: {
-        background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: dark ? '#9A9AA8' : '#6A6A78',
-        attributionLogo: false,
-        fontFamily: 'Inter Variable, sans-serif',
-      },
-      grid: {
-        vertLines: { visible: false },
-        horzLines: { color: dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' },
-      },
-      rightPriceScale: { borderVisible: false },
-      timeScale: { borderVisible: false, fixLeftEdge: true, fixRightEdge: true },
-      handleScroll: false,
-      handleScale: false,
-      crosshair: { horzLine: { visible: false }, vertLine: { labelVisible: false } },
-    })
+/**
+ * Barras mensuales propias: redondeadas, aireadas y tocables (tocá una barra
+ * para ver el monto de ese mes). Arranca seleccionado el mes actual.
+ */
+export function MonthlyBars({
+  data,
+  format,
+}: {
+  data: BarPoint[]
+  format?: (n: number) => string
+}) {
+  const max = useMemo(() => Math.max(1, ...data.map((d) => d.value)), [data])
+  const [picked, setPicked] = useState<number | null>(null)
 
-    const series = chart.addSeries(HistogramSeries, {
-      color: '#7C5CFC',
-      priceFormat: { type: 'volume' },
-      priceLineVisible: false,
-    })
-    series.setData(data)
-    chart.timeScale().fitContent()
+  if (data.length === 0) return null
 
-    const onResize = () => chart.applyOptions({ width: el.clientWidth })
-    window.addEventListener('resize', onResize)
-    return () => {
-      window.removeEventListener('resize', onResize)
-      chart.remove()
-    }
-  }, [data, resolvedTheme])
+  const now = new Date()
+  const nowPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  const defaultIdx = Math.max(
+    0,
+    data.findIndex((d) => d.time.startsWith(nowPrefix)),
+  )
+  const selected = picked != null && picked < data.length ? picked : defaultIdx
+  const cur = data[selected]
 
-  return <div ref={ref} className="w-full" />
+  // Con rangos largos (24m) las letras no entran todas: mostramos una sí, una no.
+  const labelStep = data.length > 14 ? 2 : 1
+
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="text-sm font-medium text-muted-foreground">{labelFor(cur.time)}</p>
+        <p className="tabular text-lg font-bold tracking-tight">
+          {format ? format(cur.value) : cur.value}
+        </p>
+      </div>
+
+      <div className="mt-4 flex h-32 items-end gap-[3px]">
+        {data.map((d, i) => (
+          <button
+            key={d.time}
+            type="button"
+            onClick={() => setPicked(i)}
+            aria-label={`${labelFor(d.time)}: ${format ? format(d.value) : d.value}`}
+            aria-pressed={i === selected}
+            className="flex h-full flex-1 items-end justify-center"
+          >
+            <span
+              className={cn(
+                'w-full max-w-[22px] rounded-full transition-colors duration-200',
+                i === selected ? 'bg-neon' : 'bg-foreground/10',
+              )}
+              style={{ height: `${Math.max(5, (d.value / max) * 100)}%` }}
+            />
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-2 flex gap-[3px]">
+        {data.map((d, i) => (
+          <span
+            key={d.time}
+            className={cn(
+              'flex-1 text-center text-[10px] font-medium',
+              i === selected ? 'text-foreground' : 'text-muted-foreground/60',
+            )}
+          >
+            {i % labelStep === 0 ? LETRA[monthIdx(d.time)] : ''}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
 }

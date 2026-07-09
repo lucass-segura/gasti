@@ -16,7 +16,7 @@ interface RouterContext {
 }
 
 // Setea la clase de tema antes del primer pintado (evita flash claro/oscuro).
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('gasti.theme')||'dark';if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var c=document.documentElement.classList;c.remove('light','dark');c.add(t==='light'?'light':'dark');}catch(e){document.documentElement.classList.add('dark');}})();`
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('gasti.theme')||'light';if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var c=document.documentElement.classList;c.remove('light','dark');c.add(t==='dark'?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();`
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
@@ -33,10 +33,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         content:
           'Controlá suscripciones, gastos, ingresos y ahorros, con proyección a futuro. Sin estrés.',
       },
-      { name: 'theme-color', content: '#0A0A0F' },
+      { name: 'theme-color', content: '#F1F1EF' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
-      { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+      { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       { name: 'apple-mobile-web-app-title', content: 'Gasti' },
     ],
     links: [
@@ -58,7 +58,7 @@ function NotFound() {
       <p className="text-muted-foreground">Esta página no existe.</p>
       <Link
         to="/home"
-        className="rounded-2xl brand-gradient px-5 py-2.5 font-medium text-white"
+        className="btn-ink rounded-full px-6 py-3"
       >
         Ir al inicio
       </Link>

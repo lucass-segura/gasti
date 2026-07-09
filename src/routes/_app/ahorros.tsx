@@ -73,12 +73,12 @@ function Ahorros() {
       <GlassCard glow className="relative overflow-hidden p-5">
         <GastiCharacter mood="ahorros" size={92} float={false} className="absolute -bottom-3 -right-3 opacity-90" />
         <p className="text-sm text-muted-foreground">Ahorro total</p>
-        <p className="mt-1 text-4xl font-bold tracking-tight text-positive">
+        <p className="mt-1 text-3xl font-bold tracking-tight text-positive">
           <CountUp value={total} format={fmt} />
         </p>
         <div className="mt-4 flex gap-2">
           <MovementDialog kind="deposit" trigger={
-            <Button className="flex-1 brand-gradient text-white">
+            <Button className="flex-1 btn-neon">
               <ArrowDownToLine size={16} className="mr-1.5" /> Depositar
             </Button>
           } />
@@ -122,7 +122,7 @@ function Ahorros() {
             <MovementDialog
               kind="deposit"
               trigger={
-                <Button className="brand-gradient text-white">
+                <Button className="btn-neon">
                   <ArrowDownToLine size={16} className="mr-1.5" /> Registrar depósito
                 </Button>
               }
@@ -244,7 +244,7 @@ function MovementDialog({
             <Label>Nota (opcional)</Label>
             <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={kind === 'deposit' ? 'Ej. aguinaldo' : 'Ej. emergencia'} />
           </div>
-          <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
+          <Button className="w-full btn-neon" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             {kind === 'deposit' ? 'Depositar' : 'Retirar'}
           </Button>
         </div>
@@ -275,8 +275,8 @@ function MovementRow({
       <span
         className="flex h-10 w-10 items-center justify-center rounded-xl"
         style={{
-          backgroundColor: isDeposit ? '#22C55E22' : '#FF5C7A22',
-          color: isDeposit ? '#22C55E' : '#FF5C7A',
+          backgroundColor: isDeposit ? '#00A63E22' : '#F03E3E22',
+          color: isDeposit ? '#00A63E' : '#F03E3E',
         }}
       >
         {isDeposit ? <ArrowDownToLine size={18} /> : <ArrowUpFromLine size={18} />}

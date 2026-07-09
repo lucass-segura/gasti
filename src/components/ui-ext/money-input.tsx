@@ -50,14 +50,14 @@ export function MoneyInput({
   const symbol = currency ? symbolFor(currency) : '$'
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground">
         {symbol}
       </span>
       <Input
         inputMode="decimal"
         value={toDisplay(value)}
         onChange={(e) => onChange(toRaw(e.target.value))}
-        className={cn(symbol.length > 1 ? 'pl-10' : 'pl-7', className)}
+        className={cn('tabular font-semibold', symbol.length > 1 ? 'pl-11' : 'pl-8', className)}
         placeholder="0"
         {...props}
       />

@@ -21,6 +21,12 @@ export interface Profile {
   avatarUrl: string | null
   displayCurrency: Currency
   theme: ThemePref
+  /** Nombre de usuario visible en el home (único, sin $). */
+  username: string | null
+  /** Hash SHA-256 del PIN de 4 dígitos (nunca se guarda el PIN plano). */
+  pinHash: string | null
+  /** Última vez que se validó el PIN; si pasó 1 hora se vuelve a pedir. */
+  pinLastUsedAt: string | null
   createdAt: string
   updatedAt: string
 }

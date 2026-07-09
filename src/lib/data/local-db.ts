@@ -94,6 +94,9 @@ export async function seedIfEmpty(): Promise<void> {
     avatarUrl: null,
     displayCurrency: 'ARS',
     theme: 'dark',
+    username: null,
+    pinHash: null,
+    pinLastUsedAt: null,
     createdAt: now,
     updatedAt: now,
   })

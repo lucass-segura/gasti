@@ -56,7 +56,7 @@ export function buildNotifications(args: {
       out.push({
         id: `charge-${s.id}`,
         kind: 'charge',
-        color: '#7C5CFC',
+        color: '#6FA800',
         title: `${s.name} se cobra ${dueLabel(s.nextChargeDate, now)}`,
         detail: formatMoney(s.amount, s.currency),
         urgency: d,
@@ -103,7 +103,7 @@ export function buildNotifications(args: {
       out.push({
         id: `goal-${g.id}`,
         kind: 'goal',
-        color: '#3BC9FF',
+        color: '#00A63E',
         title: `Venció la fecha de "${g.name}"`,
         detail: `Te faltaban ${formatMoney(remaining, g.currency)}.`,
         urgency: -5,
@@ -112,7 +112,7 @@ export function buildNotifications(args: {
       out.push({
         id: `goal-${g.id}`,
         kind: 'goal',
-        color: '#3BC9FF',
+        color: '#00A63E',
         title: `Meta "${g.name}" en ${months} ${months === 1 ? 'mes' : 'meses'}`,
         detail: `Te faltan ${formatMoney(remaining, g.currency)} (≈ ${formatMoney(remaining / months, g.currency)}/mes).`,
         urgency: months,

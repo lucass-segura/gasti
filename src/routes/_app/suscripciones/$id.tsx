@@ -97,7 +97,7 @@ function Detail() {
           <button
             type="button"
             onClick={() => setEditOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl glass text-foreground/80"
+            className="flex h-9 w-9 items-center justify-center rounded-full glass text-foreground/80"
             aria-label="Editar"
           >
             <Pencil size={16} />
@@ -105,7 +105,7 @@ function Detail() {
           <button
             type="button"
             onClick={() => setDelOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl glass text-alert"
+            className="flex h-9 w-9 items-center justify-center rounded-full glass text-alert"
             aria-label="Eliminar"
           >
             <Trash2 size={16} />
@@ -119,7 +119,7 @@ function Detail() {
           <BrandLogo {...logoPropsFor(sub)} size={88} />
         </div>
         <h1 className="mt-3 text-2xl font-bold tracking-tight">{sub.name}</h1>
-        <p className="mt-1 text-3xl font-bold tabular">
+        <p className="mt-1 text-2xl font-bold tabular">
           {formatMoney(sub.amount, sub.currency)}
           <span className="text-base font-medium text-muted-foreground">
             {perLabel}
@@ -168,7 +168,7 @@ function Detail() {
       </div>
 
       <Button
-        className="w-full brand-gradient py-6 text-base text-white"
+        className="btn-neon w-full py-6 text-base"
         loading={markPaid.isPending}
         loadingText="Guardando…"
         onClick={() =>

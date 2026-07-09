@@ -1,3 +1,5 @@
+import { motion } from 'motion/react'
+import { useId } from 'react'
 import { useDisplayCurrency, useUpdateProfile } from '#/hooks/use-gasti'
 import type { Currency } from '#/lib/data/types'
 import { cn } from '#/lib/utils'
@@ -6,6 +8,7 @@ import { cn } from '#/lib/utils'
 export function CurrencyToggle({ className }: { className?: string }) {
   const current = useDisplayCurrency()
   const update = useUpdateProfile()
+  const id = useId()
 
   const set = (c: Currency) => {
     if (c !== current) update.mutate({ displayCurrency: c })
@@ -14,7 +17,7 @@ export function CurrencyToggle({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'inline-flex items-center rounded-2xl glass p-1 text-xs font-semibold',
+        'inline-flex items-center rounded-full bg-muted p-1 text-xs font-semibold',
         className,
       )}
     >
@@ -24,13 +27,19 @@ export function CurrencyToggle({ className }: { className?: string }) {
           type="button"
           onClick={() => set(c)}
           className={cn(
-            'rounded-xl px-3 py-1.5 transition',
-            current === c
-              ? 'brand-gradient text-white'
-              : 'text-muted-foreground',
+            'relative rounded-full px-3 py-1.5 transition-colors',
+            current === c ? 'text-neon-ink' : 'text-muted-foreground',
           )}
         >
-          {c}
+          {/* Píldora neón que se desliza entre opciones (morph) */}
+          {current === c && (
+            <motion.span
+              layoutId={`currency-${id}`}
+              transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
+              className="absolute inset-0 rounded-full bg-neon"
+            />
+          )}
+          <span className="relative">{c}</span>
         </button>
       ))}
     </div>

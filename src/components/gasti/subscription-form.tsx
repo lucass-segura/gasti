@@ -246,7 +246,7 @@ export function SubscriptionForm({
 
       <Button
         type="submit"
-        className="w-full brand-gradient text-white"
+        className="w-full btn-neon"
         loading={submitting}
         loadingText="Guardando…"
       >

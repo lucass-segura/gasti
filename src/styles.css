@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   Gasti — Design System
-   Glassmorphism estilo iOS · Degradé violeta→cian · Dark principal
+   Gasti — Design System "Neón"
+   Cards blancas XL · Púrpura neón · Negro tinta · Light principal
    ════════════════════════════════════════════════════════════════════ */
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
@@ -13,84 +13,94 @@
 
 /* ── Paleta cruda de marca (no cambia entre temas) ───────────────────── */
 :root {
-  --brand-violet: #7c5cfc;
-  --brand-indigo: #5b6cff;
-  --brand-cyan: #3bc9ff;
-  --grad-brand: linear-gradient(135deg, #7c5cfc 0%, #3bc9ff 100%);
+  --neon: #ae33ff; /* acento principal: chips, CTAs, strip */
+  --neon-ink: #ffffff; /* texto sobre neón */
+  --neon-deep: #9518f0; /* neón presionado */
+  --pop: #8a2be2; /* card destacada (violeta eléctrico) */
+  --ink: #0e0e0e; /* botones/nav negros */
 
-  --positive: #22c55e;
-  --alert: #ff5c7a;
-  --warning: #fbbf24;
+  --positive: #00a63e;
+  --alert: #f03e3e;
+  --warning: #f59e0b;
 
-  --radius: 1.25rem; /* 20px — cards */
+  /* la vieja tríada violeta/cian ahora apunta a acentos legibles del
+     nuevo sistema, así los usos remanentes quedan coherentes */
+  --brand-violet: #8a2be2;
+  --brand-indigo: #8a2be2;
+  --brand-cyan: #8a2be2;
+  --grad-brand: linear-gradient(0deg, var(--ink), var(--ink));
+
+  --radius: 1.5rem; /* 24px — cards */
 }
 
-/* ── MODO CLARO ──────────────────────────────────────────────────────── */
+/* ── MODO CLARO (principal) ──────────────────────────────────────────── */
 :root {
-  --bg-base: #f6f7fb;
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-bg-strong: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(0, 0, 0, 0.06);
-  --glass-blur: 20px;
-  --glow: rgba(124, 92, 252, 0.14);
+  --bg-base: #f1f1ef;
+  --card-solid: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 2px rgba(16, 16, 16, 0.04), 0 8px 24px -12px rgba(16, 16, 16, 0.08);
 
-  --text-primary: #15151d;
-  --text-secondary: #6a6a78;
+  --text-primary: #111111;
+  --text-secondary: #9c9c9c;
 
   /* tokens shadcn → mapeados a la marca */
-  --background: #f6f7fb;
-  --foreground: #15151d;
-  --card: rgba(255, 255, 255, 0.7);
-  --card-foreground: #15151d;
+  --background: #f1f1ef;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
   --popover: #ffffff;
-  --popover-foreground: #15151d;
-  --primary: #7c5cfc;
+  --popover-foreground: #111111;
+  --primary: #111111;
   --primary-foreground: #ffffff;
-  --secondary: rgba(124, 92, 252, 0.08);
-  --secondary-foreground: #15151d;
-  --muted: rgba(0, 0, 0, 0.04);
-  --muted-foreground: #6a6a78;
-  --accent: rgba(91, 108, 255, 0.1);
-  --accent-foreground: #15151d;
-  --destructive: #ff5c7a;
+  --secondary: #f1f1ef;
+  --secondary-foreground: #111111;
+  --muted: #f3f3f1;
+  --muted-foreground: #9c9c9c;
+  --accent: #ececea;
+  --accent-foreground: #111111;
+  --destructive: #f03e3e;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
+  --border: rgba(0, 0, 0, 0.07);
   --input: rgba(0, 0, 0, 0.1);
-  --ring: #7c5cfc;
-  --radius-base: 1.25rem;
+  --ring: #bd4fff;
+  --radius-base: 1.5rem;
 }
 
-/* ── MODO OSCURO (principal) ─────────────────────────────────────────── */
+/* ── MODO OSCURO ─────────────────────────────────────────────────────── */
 .dark {
-  --bg-base: #0a0a0f;
-  --glass-bg: rgba(22, 22, 30, 0.72);
-  --glass-bg-strong: rgba(28, 28, 38, 0.86);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: 20px;
-  --glow: rgba(124, 92, 252, 0.22);
+  --bg-base: #0b0b0b;
+  --card-solid: #171717;
+  --card-border: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 
-  --text-primary: #f4f4f7;
-  --text-secondary: #9a9aa8;
+  --text-primary: #f3f3f3;
+  --text-secondary: #8f8f8f;
 
-  --background: #0a0a0f;
-  --foreground: #f4f4f7;
-  --card: rgba(22, 22, 30, 0.72);
-  --card-foreground: #f4f4f7;
-  --popover: #16161e;
-  --popover-foreground: #f4f4f7;
-  --primary: #7c5cfc;
-  --primary-foreground: #ffffff;
-  --secondary: rgba(124, 92, 252, 0.16);
-  --secondary-foreground: #f4f4f7;
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #9a9aa8;
-  --accent: rgba(91, 108, 255, 0.18);
-  --accent-foreground: #f4f4f7;
-  --destructive: #ff5c7a;
+  --background: #0b0b0b;
+  --foreground: #f3f3f3;
+  --card: #171717;
+  --card-foreground: #f3f3f3;
+  --popover: #1c1c1c;
+  --popover-foreground: #f3f3f3;
+  --primary: #f3f3f3;
+  --primary-foreground: #111111;
+  --secondary: #242424;
+  --secondary-foreground: #f3f3f3;
+  --muted: #222222;
+  --muted-foreground: #8f8f8f;
+  --accent: #262626;
+  --accent-foreground: #f3f3f3;
+  --destructive: #f03e3e;
   --destructive-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #7c5cfc;
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #bd4fff;
+
+  /* acentos remapeados legibles sobre fondo oscuro */
+  --brand-violet: #ce93ff;
+  --brand-indigo: #ce93ff;
+  --brand-cyan: #ce93ff;
+  --positive: #2fd566;
 }
 
 /* ── Mapeo a utilidades de Tailwind v4 ───────────────────────────────── */
@@ -118,6 +128,11 @@
   --color-ring: var(--ring);
 
   /* marca */
+  --color-neon: var(--neon);
+  --color-neon-ink: var(--neon-ink);
+  --color-neon-deep: var(--neon-deep);
+  --color-pop: var(--pop);
+  --color-ink: var(--ink);
   --color-brand-violet: var(--brand-violet);
   --color-brand-indigo: var(--brand-indigo);
   --color-brand-cyan: var(--brand-cyan);
@@ -125,8 +140,8 @@
   --color-alert: var(--alert);
   --color-warning: var(--warning);
 
-  --radius-sm: calc(var(--radius) - 8px);
-  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
@@ -138,10 +153,10 @@
   }
   html {
     -webkit-tap-highlight-color: transparent;
-    color-scheme: dark;
-  }
-  html:not(.dark) {
     color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body {
     margin: 0;
@@ -152,11 +167,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    /* glows de fondo sutiles violeta/cian */
+    /* reflejos púrpura sutiles en el fondo */
     background-image:
-      radial-gradient(900px 600px at 12% -8%, var(--glow), transparent 60%),
-      radial-gradient(800px 560px at 108% 4%, rgba(59, 201, 255, 0.12), transparent 62%);
+      radial-gradient(720px 420px at 12% -8%, rgba(174, 51, 255, 0.07), transparent 60%),
+      radial-gradient(640px 420px at 108% 2%, rgba(138, 43, 226, 0.05), transparent 62%);
     background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(720px 420px at 12% -8%, rgba(174, 51, 255, 0.13), transparent 60%),
+      radial-gradient(640px 420px at 108% 2%, rgba(138, 43, 226, 0.09), transparent 62%);
   }
   /* números tabulares para montos */
   .tabular {
@@ -167,71 +187,146 @@
 
 /* ── Utilidades de marca ─────────────────────────────────────────────── */
 @layer components {
-  /* Card glass estilo iOS */
+  /* Card blanca XL (ex-"glass": mantiene el nombre para todo el markup) */
   .glass {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
-      0 16px 40px -12px rgba(0, 0, 0, 0.45);
+    background: var(--card-solid);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card);
   }
+  /* Glass real (nav, header): translúcido con blur y reflejo de luz.
+     Efecto vidrio, no neón: sombras neutras, apenas un tinte violeta. */
   .glass-strong {
-    background: var(--glass-bg-strong);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(150%);
-    -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(150%);
+    background: color-mix(in srgb, var(--card-solid) 72%, transparent);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 8px 24px -12px rgba(16, 16, 16, 0.18);
   }
-  /* glow violeta detrás de cards destacadas */
+  .dark .glass-strong {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+  /* Glass destacado (avisos): vidrio con reflejo y tinte violeta sutil */
+  .glass-neon {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.12) 45%),
+      linear-gradient(315deg, rgba(174, 51, 255, 0.1), transparent 55%),
+      color-mix(in srgb, var(--card-solid) 55%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 12px 28px -14px rgba(16, 16, 16, 0.22);
+  }
+  .dark .glass-neon {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.1), transparent 45%),
+      linear-gradient(315deg, rgba(174, 51, 255, 0.14), transparent 55%),
+      rgba(23, 23, 23, 0.62);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 12px 28px -14px rgba(0, 0, 0, 0.5);
+  }
+  /* Toasts de sonner: mismo lenguaje glass */
+  .glass-toast {
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 10px 28px -12px rgba(16, 16, 16, 0.25) !important;
+    font-weight: 500;
+  }
+  .dark .glass-toast {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 28px -12px rgba(0, 0, 0, 0.5) !important;
+  }
+  /* ex-glow: ahora solo una sombra un poco más presente */
   .glow-brand {
-    position: relative;
-  }
-  .glow-brand::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--grad-brand);
-    opacity: 0.5;
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(16, 16, 16, 0.04), 0 20px 44px -18px rgba(16, 16, 16, 0.16);
   }
 
-  /* Tintes semánticos sutiles para cards de resumen. Se aplican como
-     background-image translúcido: se apilan sobre el background-color del
-     .glass (sin reemplazarlo) y por debajo del contenido. */
+  /* Tintes semánticos sutiles para cards de resumen */
   .tint-income {
-    background-image: linear-gradient(0deg, rgba(59, 201, 255, 0.1), rgba(59, 201, 255, 0.1));
+    background-image: linear-gradient(0deg, rgba(189, 79, 255, 0.1), rgba(189, 79, 255, 0.1));
   }
   .tint-savings {
-    background-image: linear-gradient(0deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.1));
+    background-image: linear-gradient(0deg, rgba(0, 214, 59, 0.09), rgba(0, 214, 59, 0.09));
   }
   .tint-expense {
-    background-image: linear-gradient(0deg, rgba(255, 92, 122, 0.1), rgba(255, 92, 122, 0.1));
+    background-image: linear-gradient(0deg, rgba(240, 62, 62, 0.07), rgba(240, 62, 62, 0.07));
   }
   .tint-balance {
-    background-image: linear-gradient(0deg, rgba(124, 92, 252, 0.1), rgba(124, 92, 252, 0.1));
+    background-image: linear-gradient(0deg, rgba(189, 79, 255, 0.1), rgba(189, 79, 255, 0.1));
   }
 
+  /* Botón/CTA neón: el acento principal de la marca.
+     !important: debe pisar bg-primary/text-primary-foreground del <Button>. */
+  .btn-neon {
+    background: var(--neon) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .btn-neon:active {
+    background: var(--neon-deep) !important;
+  }
+  /* elevación suave y neutra (ex-glow neón) */
+  .glow-neon {
+    box-shadow: 0 10px 24px -10px rgba(16, 16, 16, 0.3);
+  }
+  .dark .glow-neon {
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+  }
+  /* Botón negro tinta (blanco en dark) */
+  .btn-ink {
+    background: var(--ink) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .dark .btn-ink {
+    background: #f3f3f3 !important;
+    color: #111111 !important;
+  }
+
+  /* Chips de filtro (píldoras) */
+  .chip {
+    border-radius: 9999px;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+  .chip-on {
+    background: var(--neon);
+    color: var(--neon-ink);
+    font-weight: 600;
+  }
+
+  /* compat: cualquier uso remanente del degradé de marca → tinta sólida */
   .brand-gradient {
-    background-image: var(--grad-brand);
+    background-image: none;
+    background-color: var(--ink);
   }
+  .dark .brand-gradient {
+    background-color: #2c2c2c;
+  }
+  /* ex-texto degradé → resaltador neón estilo marcador */
   .text-gradient {
-    background-image: var(--grad-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    background: var(--neon);
+    color: var(--neon-ink);
+    border-radius: 0.5rem;
+    padding: 0 0.35rem;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
-  /* anillo de tab activo del bottom nav */
+  /* círculo del tab activo del bottom nav */
   .nav-active-ring {
-    background-image: var(--grad-brand);
-    box-shadow: 0 6px 20px -4px rgba(124, 92, 252, 0.55);
+    background: var(--muted);
+    color: var(--foreground);
   }
 }
 
@@ -253,10 +348,18 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0.05),
     transparent
   );
   animation: shimmer 1.5s infinite;
+}
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
 }
 
 /* Mascota Gasti: flota suave y parpadea */

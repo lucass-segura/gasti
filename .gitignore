@@ -15,3 +15,7 @@ todos.json
 # test artifacts
 .playwright-mcp/
 *-screenshot.png
+
+# Config local de MCP y material de referencia
+.mcp.json
+capturas/

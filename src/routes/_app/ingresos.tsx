@@ -67,7 +67,7 @@ function Ingresos() {
       <GlassCard glow className="p-5">
         <Wallet className="mb-2 text-brand-cyan" size={20} />
         <p className="text-sm text-muted-foreground">Ingreso estimado del mes</p>
-        <p className="mt-1 text-4xl font-bold tracking-tight">
+        <p className="mt-1 text-3xl font-bold tracking-tight">
           <CountUp value={monthly} format={(n) => formatMoney(n, displayCurrency)} />
         </p>
       </GlassCard>
@@ -87,7 +87,7 @@ function Ingresos() {
           </p>
           <AddIncomeDialog
             trigger={
-              <Button className="brand-gradient text-white">
+              <Button className="btn-neon">
                 <Plus size={16} className="mr-1" /> Agregar ingreso
               </Button>
             }
@@ -202,7 +202,7 @@ function AddIncomeDialog({ trigger }: { trigger?: React.ReactNode } = {}) {
               </SelectContent>
             </Select>
           </div>
-          <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
+          <Button className="w-full btn-neon" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             Agregar ingreso
           </Button>
         </div>

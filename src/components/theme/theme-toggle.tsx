@@ -59,7 +59,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   }
 
   const baseClass = cn(
-    'inline-flex h-10 w-10 items-center justify-center rounded-2xl glass text-foreground/80 transition active:scale-95',
+    'inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition active:scale-90',
     className,
   )
 

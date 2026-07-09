@@ -97,12 +97,7 @@ function GoalRow({
   return (
     <div className="rounded-2xl bg-card/40 p-3.5">
       <div className="flex items-start justify-between gap-2">
-        <div>
-          <p className="font-semibold leading-tight">{goal.name}</p>
-          <p className="text-xs text-muted-foreground">
-            {formatMoney(current, goal.currency)} de {formatMoney(goal.targetAmount, goal.currency)}
-          </p>
-        </div>
+        <p className="font-semibold leading-tight">{goal.name}</p>
         <ConfirmDialog
           title="¿Eliminar meta?"
           description={`Se elimina "${goal.name}".`}
@@ -113,6 +108,21 @@ function GoalRow({
             </button>
           }
         />
+      </div>
+      {/* Montos apilados: con cifras grandes (30-40M) no entran en una línea */}
+      <div className="mt-2 space-y-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-xs text-muted-foreground">Tenés</span>
+          <span className="tabular text-sm font-semibold">
+            {formatMoney(current, goal.currency)}
+          </span>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-xs text-muted-foreground">Meta</span>
+          <span className="tabular text-sm font-semibold text-muted-foreground">
+            {formatMoney(goal.targetAmount, goal.currency)}
+          </span>
+        </div>
       </div>
       <div className="mt-2.5">
         <AnimatedProgress value={pct} tone="positive" />
@@ -212,7 +222,7 @@ function AddGoalDialog() {
             />
             <FieldError>{v.shows('date', errors.date)}</FieldError>
           </div>
-          <Button className="w-full brand-gradient text-white" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
+          <Button className="w-full btn-neon" loading={create.isPending} loadingText="Guardando…" onClick={submit}>
             Crear meta
           </Button>
         </div>

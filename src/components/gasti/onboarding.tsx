@@ -102,9 +102,9 @@ export function Onboarding() {
                     y ahorros — todo en un lugar y sin estrés.
                   </p>
                   <div className="mt-6 grid w-full grid-cols-3 gap-3 text-xs">
-                    <Mini icon={Receipt} color="#FF5C7A" label="Gastos" />
-                    <Mini icon={Repeat} color="#7C5CFC" label="Suscripciones" />
-                    <Mini icon={TrendingUp} color="#22C55E" label="Ahorros" />
+                    <Mini icon={Receipt} color="#F03E3E" label="Gastos" />
+                    <Mini icon={Repeat} color="#6FA800" label="Suscripciones" />
+                    <Mini icon={TrendingUp} color="#00A63E" label="Ahorros" />
                   </div>
                 </div>
               )}
@@ -162,7 +162,7 @@ export function Onboarding() {
               key={i}
               className={
                 'h-2 rounded-full transition-all ' +
-                (i === step ? 'w-6 brand-gradient' : 'w-2 bg-muted')
+                (i === step ? 'w-6 bg-ink dark:bg-neon' : 'w-2 bg-muted')
               }
             />
           ))}
@@ -170,14 +170,14 @@ export function Onboarding() {
 
         {/* Acciones */}
         {step === 0 && (
-          <Button className="w-full brand-gradient text-white" onClick={() => setStep(1)}>
+          <Button className="w-full btn-neon" onClick={() => setStep(1)}>
             Empezar <ArrowRight size={16} className="ml-1.5" />
           </Button>
         )}
         {step === 1 && (
           <div className="space-y-2">
             <Button
-              className="w-full brand-gradient text-white"
+              className="w-full btn-neon"
               disabled={!(Number(amount) > 0)}
               onClick={saveIncomeAndNext}
             >
@@ -191,7 +191,7 @@ export function Onboarding() {
         {step === 2 && (
           <div className="space-y-2">
             <Button
-              className="w-full brand-gradient text-white"
+              className="w-full btn-neon"
               onClick={() => finish(() => navigate({ to: '/suscripciones/nueva' }))}
             >
               Agregar suscripciones

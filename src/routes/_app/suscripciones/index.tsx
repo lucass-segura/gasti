@@ -46,7 +46,7 @@ function List() {
         <h1 className="text-2xl font-bold tracking-tight">Suscripciones</h1>
         <Link
           to="/suscripciones/nueva"
-          className="flex h-9 w-9 items-center justify-center rounded-xl glass text-foreground/80"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-neon transition active:scale-90 dark:ring-1 dark:ring-white/15"
           aria-label="Agregar"
         >
           <Plus size={18} />
@@ -58,7 +58,7 @@ function List() {
         {subs.isLoading ? (
           <Skeleton className="mt-1 h-8 w-36" />
         ) : (
-          <p className="text-3xl font-bold tracking-tight">
+          <p className="text-2xl font-bold tracking-tight">
             <CountUp value={total} format={(n) => formatMoney(n, displayCurrency)} />
           </p>
         )}
@@ -130,7 +130,7 @@ function Chip({
       onClick={onClick}
       className={cn(
         'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition active:scale-95',
-        active ? 'brand-gradient text-white' : 'glass text-muted-foreground',
+        active ? 'chip chip-on' : 'chip bg-card text-muted-foreground',
       )}
     >
       {children}

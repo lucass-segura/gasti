@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     icon: Repeat,
-    color: '#7C5CFC',
+    color: '#6FA800',
     title: 'Sumá tus suscripciones',
     desc: 'Netflix, Spotify, alquiler… elegilas del catálogo en + → Suscripción.',
   },
@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     icon: PiggyBank,
-    color: '#3BC9FF',
+    color: '#00A63E',
     title: 'Sueldo, ahorro y metas',
     desc: 'Cargalos en Ajustes para ver el % que gastás y tu proyección.',
   },
@@ -68,7 +68,7 @@ export function WelcomeGuide({ name }: { name: string }) {
 
       <div className="flex items-center justify-center gap-2 pt-1 text-sm text-muted-foreground">
         <span>Empezá tocando</span>
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg brand-gradient text-white">
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg btn-neon">
           <Plus size={16} />
         </span>
       </div>

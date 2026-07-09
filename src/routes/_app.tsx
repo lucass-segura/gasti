@@ -5,6 +5,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { AccessGate } from '#/components/auth/access-gate'
 import { LogoMark } from '#/components/brand/logo'
 import { BottomNav } from '#/components/nav/bottom-nav'
 import { OfflineBanner } from '#/components/gasti/offline-banner'
@@ -26,17 +27,19 @@ function AppLayout() {
   if (loading || !session) return <Splash />
 
   return (
-    <div className="relative min-h-dvh">
-      <main className="mx-auto w-full max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+7rem)]">
-        <OfflineBanner />
-        <PageTransition key={pathname}>
-          <Outlet />
-        </PageTransition>
-      </main>
+    <AccessGate>
+      <div className="relative min-h-dvh">
+        <main className="mx-auto w-full max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+7rem)]">
+          <OfflineBanner />
+          <PageTransition key={pathname}>
+            <Outlet />
+          </PageTransition>
+        </main>
 
-      <BottomNav />
-      <Onboarding />
-    </div>
+        <BottomNav />
+        <Onboarding />
+      </div>
+    </AccessGate>
   )
 }
 

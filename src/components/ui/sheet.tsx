@@ -94,8 +94,11 @@ function SheetContent({
           className
         )}
         style={
+          // padding (no translate): el sheet queda anclado abajo y el contenido
+          // scrollea por encima del teclado sin empujar el borde superior
+          // fuera de la pantalla.
           isBottom && keyboardInset
-            ? { ...style, transform: `translateY(-${keyboardInset}px)` }
+            ? { ...style, paddingBottom: keyboardInset }
             : style
         }
         {...props}

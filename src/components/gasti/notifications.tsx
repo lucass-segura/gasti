@@ -79,13 +79,14 @@ export function NotificationsBell() {
         type="button"
         onClick={() => onOpenChange(true)}
         aria-label="Notificaciones"
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-2xl glass text-foreground/80 transition active:scale-95"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition active:scale-90"
       >
-        <Bell size={18} />
+        <Bell size={20} strokeWidth={2.2} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-alert px-1 text-[10px] font-bold text-white">
-            {unreadCount > 9 ? '9+' : unreadCount}
-          </span>
+          <span
+            aria-label={`${unreadCount} sin ver`}
+            className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-alert ring-2 ring-[var(--bg-base)]"
+          />
         )}
       </button>
 

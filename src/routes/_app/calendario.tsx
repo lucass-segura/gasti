@@ -98,7 +98,7 @@ function Calendario() {
             onClick={() => setFilter(f.key)}
             className={cn(
               'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition active:scale-95',
-              filter === f.key ? 'brand-gradient text-white' : 'glass text-muted-foreground',
+              filter === f.key ? 'chip chip-on' : 'chip bg-card text-muted-foreground',
             )}
           >
             {f.label}
@@ -118,10 +118,10 @@ function Calendario() {
               <div
                 key={i}
                 className={cn(
-                  'flex aspect-square items-center justify-center rounded-xl text-sm',
+                  'flex aspect-square items-center justify-center rounded-full text-sm',
                   day == null && 'opacity-0',
-                  has && !isToday && 'bg-brand-violet/12 font-medium text-foreground',
-                  isToday && 'brand-gradient font-bold text-white',
+                  has && !isToday && 'bg-muted font-semibold text-foreground',
+                  isToday && 'btn-neon font-bold',
                 )}
               >
                 <span>{day}</span>
@@ -200,7 +200,7 @@ function NavBtn({ onClick, children }: { onClick: () => void; children: React.Re
     <button
       type="button"
       onClick={onClick}
-      className="flex h-9 w-9 items-center justify-center rounded-xl glass text-foreground/80 transition active:scale-90"
+      className="flex h-10 w-10 items-center justify-center rounded-full glass text-foreground/80 transition active:scale-90"
     >
       {children}
     </button>
