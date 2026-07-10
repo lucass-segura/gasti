@@ -24,9 +24,11 @@ export function usePwaInstall() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
   const [installed, setInstalled] = useState(false)
   const [standalone, setStandalone] = useState(false)
+  const [ios, setIos] = useState(false)
 
   useEffect(() => {
     setStandalone(isStandalone())
+    setIos(isIOS())
     const onPrompt = (e: Event) => {
       e.preventDefault()
       setDeferred(e as BeforeInstallPromptEvent)
@@ -55,7 +57,7 @@ export function usePwaInstall() {
     canInstall: !!deferred,
     installed,
     standalone,
-    ios: isIOS(),
+    ios,
     promptInstall,
   }
 }
